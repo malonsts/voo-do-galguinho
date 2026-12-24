@@ -2165,6 +2165,365 @@
     .podium-name { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
     .podium-pts { display: block; font-size: 0.72rem; opacity: 0.9; margin-top: 2px; }
 
+  
+    /* === v46: Botão Salvar onde parei destacado durante o jogo === */
+    #saveExitHudBtn {
+      background: linear-gradient(135deg, #10b981, #059669) !important;
+      border-color: #6ee7b7 !important;
+      color: #ffffff !important;
+    }
+    #saveAndConfirmExitBtn {
+      background: linear-gradient(135deg, #10b981, #059669);
+      color: #fff;
+      border: 1.5px solid #6ee7b7;
+      border-radius: 12px;
+      padding: 10px 14px;
+      font-weight: 900;
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+
+  
+    /* === v48: Botões simplificados, indicador X/6 fases e popup de mudança de fase === */
+    .hub-row-3 {
+      display: grid !important;
+      grid-template-columns: repeat(3, 1fr) !important;
+      gap: 6px !important;
+      width: 100% !important;
+    }
+    .hub-row-3 .hub-tile {
+      font-size: 0.74rem !important;
+      padding: 8px 4px !important;
+      white-space: nowrap !important;
+    }
+    .phase-dots {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 6px;
+      margin: 8px 0 4px;
+    }
+    .phase-dot {
+      width: 24px;
+      height: 24px;
+      border-radius: 999px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.72rem;
+      font-weight: 900;
+      border: 2px solid rgba(148, 163, 184, 0.45);
+      background: rgba(15, 23, 42, 0.7);
+      color: #94a3b8;
+    }
+    .phase-dot.done {
+      background: #22c55e;
+      border-color: #86efac;
+      color: #052e16;
+    }
+    .phase-dot.current {
+      background: #facc15;
+      border-color: #fef08a;
+      color: #0f172a;
+      transform: scale(1.14);
+      box-shadow: 0 0 12px rgba(250, 204, 21, 0.7);
+    }
+    .phase-up-pill {
+      display: inline-block;
+      padding: 5px 14px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #facc15, #f59e0b);
+      color: #0f172a;
+      font-weight: 900;
+      font-size: 0.92rem;
+      margin: 4px 0;
+    }
+
+  
+    /* === v50: Botão JOGAR 100% responsivo e sem bloqueios === */
+    #startOverlay:not(.hidden) #startBtn {
+      position: relative !important;
+      z-index: 99 !important;
+      pointer-events: auto !important;
+      touch-action: manipulation !important;
+      cursor: pointer !important;
+    }
+
+  
+    /* === v54: Chefão da Fase 1 (Chamada lateral direita + Desafio) === */
+    .boss-intro-banner {
+      position: absolute;
+      inset: 0;
+      z-index: 33;
+      display: flex;
+      justify-content: flex-end;
+      align-items: stretch;
+      background: linear-gradient(90deg, rgba(2, 6, 23, 0.25) 0%, rgba(15, 23, 42, 0.72) 55%, rgba(69, 10, 10, 0.9) 100%);
+      pointer-events: auto;
+      opacity: 1;
+      transition: opacity 0.25s ease;
+    }
+    .boss-intro-banner.hidden {
+      display: none !important;
+    }
+    .boss-intro-panel {
+      width: min(68%, 340px);
+      height: 100%;
+      background: linear-gradient(160deg, #1e1b4b 0%, #450a0a 52%, #0f172a 100%);
+      border-left: 4px solid #facc15;
+      box-shadow: -12px 0 36px rgba(0, 0, 0, 0.65);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 16px 14px;
+      gap: 8px;
+      text-align: center;
+      animation: bossSlideInRight 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    @keyframes bossSlideInRight {
+      from { transform: translateX(105%); }
+      to   { transform: translateX(0); }
+    }
+    .boss-tag {
+      background: linear-gradient(135deg, #ef4444, #b91c1c);
+      color: #fef08a;
+      border: 1.5px solid #facc15;
+      font-weight: 900;
+      font-size: 0.72rem;
+      letter-spacing: 0.8px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      text-transform: uppercase;
+      box-shadow: 0 0 14px rgba(239, 68, 68, 0.65);
+    }
+    .boss-art-frame {
+      width: 150px;
+      height: 150px;
+      max-width: 46vw;
+      max-height: 46vw;
+      border-radius: 22px;
+      border: 3px solid #facc15;
+      background: radial-gradient(circle at 35% 30%, #3b82f6 0%, #1e3a8a 48%, #0f172a 100%);
+      box-shadow: 0 0 26px rgba(250, 204, 21, 0.45);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+    .boss-art-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .boss-placeholder-monogram {
+      font-size: 3.6rem;
+      font-weight: 900;
+      color: #facc15;
+      text-shadow: 0 4px 12px rgba(0, 0, 0, 0.65);
+      line-height: 1;
+    }
+    .boss-placeholder-lbl {
+      font-size: 0.65rem;
+      font-weight: 800;
+      color: #e0f2fe;
+      letter-spacing: 0.6px;
+      margin-top: 4px;
+      opacity: 0.9;
+      text-transform: uppercase;
+    }
+    .boss-name {
+      font-size: 1.55rem;
+      font-weight: 900;
+      color: #facc15;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      text-shadow: 0 3px 10px rgba(0, 0, 0, 0.75);
+      margin: 0;
+      line-height: 1.05;
+    }
+    .boss-quote {
+      background: rgba(15, 23, 42, 0.85);
+      border: 1.5px solid rgba(250, 204, 21, 0.5);
+      border-radius: 14px;
+      color: #f8fafc;
+      font-size: 0.82rem;
+      font-weight: 700;
+      line-height: 1.3;
+      padding: 8px 11px;
+      max-width: 280px;
+    }
+    .boss-go-btn {
+      background: linear-gradient(135deg, #facc15, #f59e0b);
+      color: #0f172a;
+      border: 2px solid #fef08a;
+      border-radius: 999px;
+      font-weight: 900;
+      font-size: 0.88rem;
+      padding: 8px 20px;
+      cursor: pointer;
+      box-shadow: 0 4px 16px rgba(250, 204, 21, 0.5);
+      margin-top: 2px;
+    }
+    .boss-hud-pill {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      z-index: 12;
+      background: rgba(69, 10, 10, 0.9);
+      border: 2px solid #facc15;
+      color: #fef08a;
+      border-radius: 999px;
+      padding: 4px 11px;
+      font-size: 0.72rem;
+      font-weight: 900;
+      box-shadow: 0 0 12px rgba(239, 68, 68, 0.55);
+    }
+    .boss-hud-pill.hidden { display: none !important; }
+
+  
+    /* === v56: Entrada GIGANTE do Chefão Urbino + visual dramático === */
+    .boss-intro-banner {
+      background: linear-gradient(90deg, rgba(2, 6, 23, 0.35) 0%, rgba(15, 23, 42, 0.8) 42%, rgba(69, 10, 10, 0.94) 100%) !important;
+      justify-content: center !important;
+    }
+    .boss-intro-panel {
+      width: min(86%, 430px) !important;
+      border-left: 4px solid #facc15 !important;
+      border-right: 4px solid #facc15 !important;
+      padding: 18px 16px !important;
+      gap: 10px !important;
+      box-shadow: 0 0 48px rgba(239, 68, 68, 0.55), 0 0 24px rgba(250, 204, 21, 0.35) !important;
+    }
+    .boss-art-frame {
+      width: clamp(190px, 38vh, 252px) !important;
+      height: clamp(190px, 38vh, 252px) !important;
+      border-radius: 50% !important;
+      border: 5px solid #facc15 !important;
+      box-shadow: 0 0 36px rgba(250, 204, 21, 0.7), 0 0 60px rgba(239, 68, 68, 0.5) !important;
+      overflow: hidden !important;
+      background: #0f172a !important;
+      animation: bossArtPulse 1.3s ease-in-out infinite alternate !important;
+    }
+    @keyframes bossArtPulse {
+      from { transform: scale(1); }
+      to   { transform: scale(1.045); }
+    }
+    .boss-art-frame img {
+      width: 100% !important;
+      height: 100% !important;
+      object-fit: cover !important;
+      object-position: center top !important;
+    }
+    .boss-name {
+      font-size: 1.85rem !important;
+      letter-spacing: 2px !important;
+      text-shadow: 0 3px 12px rgba(0, 0, 0, 0.8), 0 0 18px rgba(250, 204, 21, 0.55) !important;
+    }
+    .boss-quote {
+      font-size: 0.92rem !important;
+      max-width: 360px !important;
+      line-height: 1.35 !important;
+    }
+    .boss-go-btn {
+      font-size: 1rem !important;
+      padding: 12px 22px !important;
+    }
+
+  
+    /* === v57: Poder contra o Chefão (armazenado 5 dutos antes) + pisão === */
+    .boss-power-hud {
+      position: absolute;
+      bottom: 58px;
+      right: 14px;
+      z-index: 20;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: linear-gradient(135deg, #f97316, #facc15);
+      color: #0f172a;
+      border: 2.5px solid #fef08a;
+      border-radius: 999px;
+      padding: 10px 16px;
+      font-size: 0.9rem;
+      font-weight: 900;
+      box-shadow: 0 6px 20px rgba(249, 115, 22, 0.55);
+      cursor: pointer;
+      touch-action: manipulation;
+      user-select: none;
+    }
+    .boss-power-hud.hidden { display: none !important; }
+    .boss-power-hud:active { transform: scale(0.94); }
+    .boss-ammo-badge {
+      background: rgba(249, 115, 22, 0.92);
+      color: #fff;
+      border: 1.5px solid #fde047;
+      border-radius: 999px;
+      padding: 3px 9px;
+      font-size: 0.72rem;
+      font-weight: 900;
+      display: none;
+    }
+    .boss-ammo-badge.show { display: inline-flex; align-items: center; gap: 4px; }
+
+  
+    /* === v68: Botão Salvar visível no topo + Controles Mario no Chefão === */
+    #quickSaveHeaderBtn {
+      background: linear-gradient(135deg, #10b981, #059669) !important;
+      border-color: #6ee7b7 !important;
+      color: #ffffff !important;
+      font-weight: 900 !important;
+    }
+    #quickSaveHeaderBtn:active { transform: scale(0.95); }
+    .boss-mario-pad {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      padding: 0 12px;
+      z-index: 22;
+      pointer-events: none;
+    }
+    .boss-mario-pad.hidden { display: none !important; }
+    .boss-pad-group {
+      display: flex;
+      gap: 8px;
+      pointer-events: auto;
+    }
+    .boss-pad-btn {
+      width: 52px;
+      height: 52px;
+      border-radius: 14px;
+      border: 2px solid rgba(250, 204, 21, 0.85);
+      background: rgba(15, 23, 42, 0.82);
+      color: #f8fafc;
+      font-size: 1.35rem;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
+      touch-action: manipulation;
+      user-select: none;
+      -webkit-user-select: none;
+      cursor: pointer;
+    }
+    .boss-pad-btn.fire {
+      background: linear-gradient(135deg, #f97316, #dc2626);
+      border-color: #fde047;
+    }
+    .boss-pad-btn.jump {
+      background: linear-gradient(135deg, #2563eb, #0284c7);
+      border-color: #7dd3fc;
+    }
+    .boss-pad-btn:active { transform: scale(0.92); filter: brightness(1.15); }
+
   </style>
   <meta name="theme-color" content="#0e3a6e">
   <meta name="mobile-web-app-capable" content="yes">
@@ -2199,7 +2558,7 @@
           <div class="stat-label">Recorde</div>
           <div class="stat-value" id="bestValue">0</div>
         </div>
-        <button class="icon-btn" id="saveExitHudBtn" type="button" title="Salvar fase e sair" aria-label="Salvar e sair">💾</button>
+        <button class="icon-btn" id="quickSaveHeaderBtn" type="button" title="Salvar onde parei" aria-label="Salvar onde parei">💾</button>
         <button class="icon-btn" id="pauseBtn" type="button" title="Pausar (P)" aria-label="Pausar">⏸</button>
         <button class="icon-btn" id="rankBtn" type="button" title="Ranking" aria-label="Ranking">🏆</button>
         <button class="icon-btn" id="menuToggleBtn" type="button" title="Opções e Atalhos" aria-label="Menu">⚙️</button>
@@ -2220,6 +2579,7 @@
         <button class="mute-btn" id="muteBtn" type="button" title="Som">🔊 Som</button>
         <button class="icon-btn" id="fullscreenBtn" type="button" title="Tela cheia">⛶ Tela</button>
         <button class="icon-btn" id="installBtn" type="button" title="Baixar app">📲 App</button>
+        <button class="icon-btn" id="saveExitHudBtn" type="button" title="Salvar fase e sair" aria-label="Salvar e sair">💾 Salvar</button>
         <button class="icon-btn" id="voiceToggleBtn" type="button" title="Voz do Galguinho">🗣️ Voz: ON</button>
         <button class="icon-btn" id="menuHomeBtn" type="button" title="Voltar ao Menu Inicial">🏠 Início</button>
         <button class="icon-btn" id="menuExitBtn" type="button" title="Sair do jogo" style="color:#fca5a5;">🚪 Sair</button>
@@ -2285,9 +2645,9 @@
       <canvas id="gameCanvas" tabindex="-1"></canvas>
 
       <div class="hud-left">
-        <div class="phase-badge" id="phaseBadge">Fase 1 · Frota · 0/15</div>
+        <div class="phase-badge" id="phaseBadge">Fase 1/6 · Frota · 0/22</div>
         <div class="obs-badge" id="obsBadge">🧱 Dutos</div>
-        <div class="lives-badge" id="livesBadge">⭐⭐⭐</div>
+        <div class="lives-badge" id="livesBadge">❤️❤️❤️</div>
         <div class="coins-badge" id="coinsBadge">🪙 0/100</div>
         <div class="secret-badge" id="secretBadge">🌙 Sala Secreta</div>
         <div class="versus-badge" id="versusBadge">⚔️ Você 0 x 0 Amigo</div>
@@ -2301,6 +2661,7 @@
         <div class="power-badge slow" id="slowBadge">⏳ Lento</div>
         <div class="power-badge turbo" id="turboBadge">⚡ Turbo</div>
         <div class="power-badge super" id="superBadge">🦸 Super</div>
+        <div class="boss-ammo-badge" id="bossAmmoBadge">💥 0</div>
       </div>
 
       <div class="toast" id="phaseToast">Fase 2!</div>
@@ -2320,21 +2681,61 @@
           <h2 class="hero-title">VOO DO GALGUINHO</h2>
           <div class="player-welcome" id="startWelcome">🐶 Olá, Jogador! · Nv. 1</div>
           <div class="hero-chips">
+            <span class="hero-chip">🗺️ 6 Fases</span>
             <span class="hero-chip">❤️ 3 Vidas</span>
-            <span class="hero-chip">🚪 Sala Secreta</span>
-            <span class="hero-chip">🦸 Capa Amarela</span>
-            <span class="hero-chip">🏆 Até 4P</span>
           </div>
           <div class="go-actions" style="width:100%;flex-direction:column;gap:7px;">
             <button class="btn-continue-save hidden" id="continueSavedBtn" type="button">▶️ CONTINUAR</button>
             <button class="btn" id="startBtn" type="button" style="width:100%;">🚀 JOGAR</button>
-            <button class="mp-btn" id="inviteStartBtn" type="button" style="width:100%;">⚔️ JOGAR COM AMIGOS</button>
-            <div class="hub-grid-2x2">
-              <button class="hub-tile auth" id="hubAccountBtn" type="button">🔐 Minha Conta</button>
+            <button class="mp-btn" id="inviteStartBtn" type="button" style="width:100%;">⚔️ AMIGOS (4P)</button>
+            <div class="hub-row-3">
+              <button class="hub-tile auth" id="hubAccountBtn" type="button">👤 Conta</button>
               <button class="hub-tile" id="hubRankBtn" type="button">🏆 Ranking</button>
-              <button class="hub-tile" id="startTutorialBtn" type="button">❓ Como Jogar</button>
-              <button class="hub-tile danger" id="hubExitBtn" type="button">🚪 Sair</button>
+              <button class="hub-tile" id="startTutorialBtn" type="button">❓ Ajuda</button>
             </div>
+          </div>
+        </div>
+      </div>
+
+            <!-- Popup de Mudança de Fase (v48) -->
+      
+      <!-- v54: Chamada lateral do Chefão da Fase 1 (Urbino) -->
+      <div class="boss-intro-banner hidden" id="bossIntroBanner" role="dialog" aria-label="Chefão da Fase 1">
+        <div class="boss-intro-panel">
+          <div class="boss-tag">⚠️ Chefão da Fase 1</div>
+          <div class="boss-art-frame" id="bossArtFrame">
+            <img id="bossCaricatureImg" src="" alt="Caricatura de Urbino" style="display:none;">
+            <div id="bossPlaceholderArt" style="display:flex;flex-direction:column;align-items:center;">
+              <div class="boss-placeholder-monogram">U</div>
+              <div class="boss-placeholder-lbl">Caricatura aqui</div>
+            </div>
+          </div>
+          <h3 class="boss-name" id="bossIntroName">URBINO</h3>
+          <div class="boss-quote" id="bossIntroQuote">“Nenhuma carga passa pelo pátio sem o meu aval! Quero ver passar por mim, Galguinho!”</div>
+          <button class="boss-go-btn" id="bossStartNowBtn" type="button">⚡ Encarar Desafio!</button>
+        </div>
+      </div>
+      <div class="boss-hud-pill hidden" id="bossHudPill">⚠️ URBINO · HP ❤️❤️❤️</div>
+      <button class="boss-power-hud hidden" id="fireBossPowerBtn" type="button" aria-label="Atirar no chefão">🔥 ATIRAR</button>
+      <div class="boss-mario-pad hidden" id="bossMarioPad" aria-label="Controles da fase do chefão">
+        <div class="boss-pad-group">
+          <button class="boss-pad-btn" id="bossLeftBtn" type="button" aria-label="Andar para esquerda">◀</button>
+          <button class="boss-pad-btn" id="bossRightBtn" type="button" aria-label="Andar para direita">▶</button>
+        </div>
+        <div class="boss-pad-group">
+          <button class="boss-pad-btn jump" id="bossJumpBtn" type="button" aria-label="Pular">⬆️</button>
+          <button class="boss-pad-btn fire" id="bossFirePadBtn" type="button" aria-label="Atirar">🔥</button>
+        </div>
+      </div>
+
+      <div class="overlay hidden" id="phaseUpOverlay" style="z-index: 32;">
+        <div class="overlay-card" style="max-width: 390px;">
+          <h2 id="phaseUpTitle">🎉 Fase concluída!</h2>
+          <div class="phase-up-pill" id="phaseUpPill">Fase 2/6</div>
+          <div class="phase-dots" id="phaseUpDots" aria-label="Progresso das 6 fases"></div>
+          <p id="phaseUpSub" style="font-size:0.86rem;color:#e2e8f0;margin:4px 0 8px;">Novo cenário desbloqueado!</p>
+          <div class="go-actions" style="width:100%;">
+            <button class="btn" id="phaseUpContinueBtn" type="button" style="width:100%;font-size:1rem;padding:12px 16px;">▶️ Continuar</button>
           </div>
         </div>
       </div>
@@ -2378,7 +2779,7 @@
           <h2>⏸️ Jogo Pausado</h2>
           <p>Respire fundo e volte quando estiver pronto.</p>
           <button class="btn" id="resumeBtn" type="button" style="width:100%;">▶️ Continuar</button>
-          <button class="btn-save-exit" id="saveAndExitBtn" type="button" style="margin-top:6px;">💾 Salvar e Sair</button>
+          <button class="btn-save-exit" id="saveAndExitBtn" type="button" style="margin-top:6px;width:100%;">💾 Salvar onde parei e sair</button>
           <div style="display:flex;gap:8px;width:100%;justify-content:center;margin-top:6px;">
             <button class="btn-home-pill" id="pauseHomeBtn" type="button" style="flex:1;">🏠 Menu</button>
             <button class="btn-danger-outline" id="pauseExitBtn" type="button" style="flex:1;">🚪 Sair</button>
@@ -2436,7 +2837,7 @@
             <div class="tut-card">
               <div class="tut-icon">❤️</div>
               <div>
-                <strong>2. Você começa com 3 estrelas (⭐⭐⭐)</strong>
+                <strong>2. Você começa com 3 vidas (❤️❤️❤️)</strong>
                 <span>A cada batida perde <strong>1 estrela</strong> e pisca por <strong>1 segundo</strong>. Quando zerar as estrelas, fim de jogo! Pegue estrelas no caminho para recuperar (máx. 4).</span>
               </div>
             </div>
@@ -2444,14 +2845,14 @@
               <div class="tut-icon">🚪</div>
               <div>
                 <strong>3. Dutos secretos (Roxos/Dourados)</strong>
-                <span>Obstáculos com brilho roxo e dourado levam à <strong>Sala Secreta noturna</strong>. Colete <strong>100 moedas = +1 ⭐!</strong></span>
+                <span>Obstáculos com brilho roxo e dourado levam à <strong>Sala Secreta noturna</strong>. Colete <strong>100 moedas = +1 ❤️!</strong></span>
               </div>
             </div>
             <div class="tut-card">
               <div class="tut-icon">🚩</div>
               <div>
                 <strong>4. Check-point protegido</strong>
-                <span>A cada 15 obstáculos o jogo salva sua fase. Se acabar as vidas, o botão de recomeçar trava por 3s para evitar clique acidental.</span>
+                <span>A cada 20+ obstáculos (mais a cada fase) o jogo salva seu check-point. Se acabar as vidas, o botão de recomeçar trava por 3s para evitar clique acidental.</span>
               </div>
             </div>
             <div class="tut-card">
@@ -2496,7 +2897,8 @@
           <p style="font-size:0.86rem;">Seu progresso, recorde e conta ficam salvos neste aparelho.</p>
           <div style="display:flex;flex-direction:column;gap:8px;width:100%;margin-top:6px;">
             <button class="btn" id="cancelExitBtn" type="button" style="width:100%;">↩️ Continuar jogando</button>
-            <button class="btn-danger-outline" id="confirmExitBtn" type="button" style="width:100%;">🚪 Sim, sair agora</button>
+            <button class="btn-save-exit" id="saveAndConfirmExitBtn" type="button" style="width:100%;">💾 Salvar onde parei e sair</button>
+            <button class="btn-danger-outline" id="confirmExitBtn" type="button" style="width:100%;">🚪 Sair sem salvar</button>
           </div>
         </div>
       </div>
@@ -2508,6 +2910,22 @@
           <h2>Até logo!</h2>
           <p style="font-size:0.86rem;">O Galguinho vai estar te esperando para o próximo voo!</p>
           <button class="btn" id="returnFromByeBtn" type="button" style="width:100%;margin-top:6px;">🔄 Voltar ao Jogo</button>
+        </div>
+      </div>
+
+      
+      <!-- v69: Popup de Vitória ao derrotar o Chefão Urbino -->
+      <div class="overlay hidden" id="bossVictoryOverlay" style="z-index: 42;">
+        <div class="overlay-card" style="max-width:390px;border:2.5px solid #facc15;box-shadow:0 0 32px rgba(250,204,21,0.45);">
+          <div style="font-size:46px;line-height:1;">🏆🎉</div>
+          <h2 style="color:#fde047;margin:4px 0;">Parabéns!</h2>
+          <p style="font-size:0.95rem;color:#f8fafc;margin:4px 0 8px;">Você derrotou o <strong>Chefão Urbino</strong> e foi para a <strong>Fase 2</strong>!</p>
+          <div style="display:flex;justify-content:center;gap:8px;flex-wrap:wrap;font-size:0.8rem;font-weight:800;margin-bottom:10px;">
+            <span style="background:rgba(250,204,21,0.18);border:1px solid #facc15;color:#fde047;padding:4px 10px;border-radius:999px;">+25 pts</span>
+            <span style="background:rgba(248,113,113,0.18);border:1px solid #f87171;color:#fecaca;padding:4px 10px;border-radius:999px;">+1 Vida ❤️</span>
+            <span style="background:rgba(56,189,248,0.18);border:1px solid #38bdf8;color:#bae6fd;padding:4px 10px;border-radius:999px;">🚩 Check-point salvo</span>
+          </div>
+          <button class="btn" id="bossVictoryContinueBtn" type="button" style="width:100%;font-size:1rem;padding:12px;">🚀 Ir para a Fase 2!</button>
         </div>
       </div>
 
@@ -2554,7 +2972,7 @@
           <div class="profile-mini-stats">
             <span><strong id="pstatRuns">0</strong> jogos</span>
             <span><strong id="pstatPipes">0</strong> obst.</span>
-            <span><strong id="pstatStars">0</strong> ⭐</span>
+            <span><strong id="pstatStars">0</strong> 🪙</span>
           </div>
           <div class="medals-row" id="profileMedalsRow"></div>
           <div class="go-actions">
@@ -2794,11 +3212,7 @@
     let musicVolume = 0.75;
 
     function updateStartMusicBtn() {
-      const b = document.getElementById("startMusicToggleBtn");
-      if (!b) return;
-      const on = !!(musicEnabled && soundEnabled && musicVolume > 0);
-      b.textContent = on ? "🎵 Som" : "🔇 Som";
-      b.style.opacity = on ? "1" : "0.65";
+      // Botão removido no cabeçalho enxuto (controle fica no ⚙️ Menu)
     }
 
     function startMenuMusic() {
@@ -2934,7 +3348,10 @@
     }
 
     // 4. Estado e configurações (Check-point a cada 15 dutos!)
-    const PIPES_PER_CHECKPOINT = 22;
+    const BASE_PIPES_PER_CHECKPOINT = 100;
+    function getPipesPerCheckpoint(p = phase) {
+      return BASE_PIPES_PER_CHECKPOINT;
+    }
     let width = 0;
     let height = 0;
     const groundHeight = 46;
@@ -2944,7 +3361,61 @@
     let currentDiff = "normal";
     let score = 0;
     let pipesCleared = 0;
+    let cpPipesCleared = 0;
     let phase = 1;
+    // === v54: Chefão da Fase 1 (Urbino) ===
+    const BOSS_URBINO_CONFIG = {
+      name: "URBINO",
+      quote: "“Nenhuma carga passa pelo pátio sem o meu aval! Quero ver passar por mim, Galguinho!”",
+      caricatureSrc: "data:image/jpeg;base64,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",
+      triggerPipe: 100,
+      totalWaves: 5
+    };
+    let boss1Triggered = false;
+    let boss1Intro = false;
+    let boss1Active = false;
+    let boss1Defeated = false;
+    let boss1WavesSpawned = 0;
+    let boss1WavesCleared = 0;
+    let boss1SpawnTimer = 0;
+    let boss1IntroTimeout = null;
+    let boss1BannerLockSec = 0;
+    let boss1BannerInterval = null;
+    let boss1MoveLeft = false;
+    let boss1MoveRight = false;
+    let boss1TargetX = null;
+    let boss1Obstacles = [];
+    let boss1Projectiles = [];
+    let boss1ShotTimer = 75;
+    let boss1WindTimer = 170;
+    let boss1Shockwave = null;
+    let boss1TauntText = "";
+    let boss1TauntTimer = 0;
+    let boss1PosY = 0;
+    let boss1Hp = 3;
+    const BOSS1_MAX_HP = 10;
+    let boss1HitFlash = 0;
+    let boss1PosX = 0;
+    let boss1GroundPipes = [];
+    let boss1GroundTimer = 95;
+    let boss1PowerOrbs = [];
+    let boss1PowerTimer = 110;
+    let boss1ChargeState = "patrol"; // patrol | warn | charge | retreat
+    let boss1ChargeTimer = 170;
+    let boss1ChargeTargetX = 0;
+    let boss1ChargeTargetY = 0;
+    let bossPowerCharges = 0;
+    let bossPowerSpawnedThisRun = false;
+    let playerBossShots = [];
+    const BOSS1_TAUNTS = ["PARA AÍ!", "SEM AVAL!", "ALTO LÁ!", "NEGADO!", "PASSA NÃO!", "CUIDADO!"];
+    const boss1Img = new Image();
+    if (BOSS_URBINO_CONFIG.caricatureSrc) {
+      boss1Img.src = BOSS_URBINO_CONFIG.caricatureSrc;
+      const _bi = document.getElementById("bossCaricatureImg");
+      const _bp = document.getElementById("bossPlaceholderArt");
+      if (_bi) { _bi.src = BOSS_URBINO_CONFIG.caricatureSrc; _bi.style.display = "block"; }
+      if (_bp) { _bp.style.display = "none"; }
+    }
     let checkpointsTotal = 0;
     let checkpointsInScene = 0;
     let lastCheckpoint = null;
@@ -2983,9 +3454,9 @@
     let toastTimer = null;
 
     const DIFFICULTIES = {
-      facil:   { baseSpeed: 2.9, speedStep: 0.30, maxSpeed: 5.2, baseGap: 156, gapStep: 4.5, minGap: 124, baseInterval: 104, minInterval: 74 },
-      normal:  { baseSpeed: 3.5, speedStep: 0.38, maxSpeed: 6.4, baseGap: 138, gapStep: 5.0, minGap: 108, baseInterval: 90,  minInterval: 62 },
-      dificil: { baseSpeed: 4.1, speedStep: 0.44, maxSpeed: 7.3, baseGap: 120, gapStep: 5.5, minGap: 94,  baseInterval: 78,  minInterval: 52 }
+      facil:   { baseSpeed: 3.1, speedStep: 0.45, maxSpeed: 6.4, baseGap: 166, gapStep: 5.5, minGap: 132, baseInterval: 108, minInterval: 64 },
+      normal:  { baseSpeed: 3.8, speedStep: 0.55, maxSpeed: 7.8, baseGap: 146, gapStep: 6.5, minGap: 114, baseInterval: 92,  minInterval: 54 },
+      dificil: { baseSpeed: 4.4, speedStep: 0.65, maxSpeed: 8.8, baseGap: 130, gapStep: 6.5, minGap: 102, baseInterval: 80,  minInterval: 46 }
     };
 
     const GRAVITY = 0.40;
@@ -2994,6 +3465,7 @@
 
     const bird = { x: 140, y: 180, radius: 14, velocity: 0, wingPhase: 0 };
     let pipes = [];
+    let betweenItems = []; // v66: estrelinhas e moedas flutuando ENTRE os dutos
     let popups = [];
     let particles = [];
     let screenShake = 0;
@@ -3120,7 +3592,7 @@
       if (runScore >= 30 || runPhase >= 2) mSet.add("🥈 Mestre Contêiner");
       if (runScore >= 60 || runPhase >= 3) mSet.add("🥇 Piloto Isotank");
       if (runScore >= 100 || runPhase >= 4) mSet.add("🏆 Lenda CESARI");
-      if (runMaxCombo >= 3 || runStars >= 5) mSet.add("⭐ Caçador de Estrelas");
+      if (runMaxCombo >= 3 || runStars >= 5) mSet.add("🪙 Caçador de Moedas");
       playerProfile.medals = Array.from(mSet);
 
       saveProfile();
@@ -3175,14 +3647,23 @@
       const d = DIFFICULTIES[currentDiff] || DIFFICULTIES.normal;
       const speed = Math.min(d.maxSpeed, d.baseSpeed + (phase - 1) * d.speedStep);
       const gap = Math.max(d.minGap, d.baseGap - (phase - 1) * d.gapStep);
-      const interval = Math.max(d.minInterval, d.baseInterval - (phase - 1) * 4);
+      const interval = Math.max(d.minInterval, d.baseInterval - (phase - 1) * 7);
       return { speed, gap, interval };
     }
 
+    const TOTAL_PHASES = SCENE_LIST.length;
+    function getDisplayPhase(p) {
+      return ((Math.max(1, p) - 1) % TOTAL_PHASES) + 1;
+    }
     function updatePhaseBadge() {
       const scene = getCurrentScene();
-      const progress = pipesCleared % PIPES_PER_CHECKPOINT;
-      phaseBadge.textContent = `Fase ${phase} · ${scene.name} · ${progress}/${PIPES_PER_CHECKPOINT}`;
+      const targetCp = getPipesPerCheckpoint(phase);
+      const progress = Math.min(targetCp, cpPipesCleared);
+      const dPhase = getDisplayPhase(phase);
+      const lap = Math.floor((Math.max(1, phase) - 1) / TOTAL_PHASES) + 1;
+      const lapTag = lap > 1 ? ` · V${lap}` : "";
+      // v70: Chefão 100% surpresa — nenhum contador nem aviso antes do banner dele!
+      phaseBadge.textContent = `Fase ${dPhase}/${TOTAL_PHASES}${lapTag} · ${scene.name}`;
       obsBadge.textContent = getCurrentObstacleType().label;
       weatherBadge.textContent = getCurrentWeather().label;
     }
@@ -3231,7 +3712,7 @@
 
     function updateLivesBadge() {
       if (!livesBadge) return;
-      livesBadge.textContent = lives > 0 ? "⭐".repeat(Math.min(5, lives)) : "☆ 0";
+      livesBadge.textContent = lives > 0 ? "❤️".repeat(Math.min(5, lives)) : "♡ 0";
     }
     function updateCoinsBadge() {
       if (!coinsBadge) return;
@@ -3260,7 +3741,7 @@
       };
       bonusMode = true;
       bonusTimer = 540; // ~9 segundos coletando moedas à noite
-      pipes = [];
+      pipes = []; betweenItems = [];
       bonusCoins = [];
       const rows = 4;
       const midY = Math.round((height - groundHeight) * 0.48);
@@ -3289,8 +3770,26 @@
       if (bonusReturnState) {
         sceneIndex = bonusReturnState.sceneIndex;
         weatherIndex = bonusReturnState.weatherIndex;
-        pipes = [];
+        pipes = []; betweenItems = [];
         bonusReturnState = null;
+      boss1Triggered = false;
+      boss1Intro = false;
+      boss1Active = false;
+      boss1Defeated = false;
+      boss1WavesSpawned = 0;
+      boss1WavesCleared = 0;
+      boss1SpawnTimer = 0;
+      boss1Obstacles = [];
+      if (boss1IntroTimeout) { clearTimeout(boss1IntroTimeout); boss1IntroTimeout = null; }
+      if (boss1BannerInterval) { clearInterval(boss1BannerInterval); boss1BannerInterval = null; }
+      boss1BannerLockSec = 0;
+      boss1MoveLeft = false;
+      boss1MoveRight = false;
+      boss1TargetX = null;
+      const _bib = document.getElementById("bossIntroBanner");
+      const _bhp = document.getElementById("bossHudPill");
+      if (_bib) _bib.classList.add("hidden");
+      if (_bhp) _bhp.classList.add("hidden");
       }
       blinkTimer = 40; // ~0.67s de proteção ao voltar
       soundPhase();
@@ -3306,7 +3805,7 @@
         soundShieldBreak();
         vibrate([60, 30, 60]);
         spawnParticles(bird.x, bird.y, "#facc15", 14);
-        popups.push({ x: bird.x, y: bird.y - 28, text: `-1 ⭐! (${lives} ⭐)`, life: 56 });
+        popups.push({ x: bird.x, y: bird.y - 28, text: `-1 ❤️! (${lives} ❤️)`, life: 56 });
         updateLivesBadge();
         return false;
       }
@@ -3336,7 +3835,7 @@
       if (countdownOverlay) countdownOverlay.classList.remove("hidden");
       countdownFailsafe = setTimeout(() => {
         if (isCountingDown) finishCountdown(onDone);
-      }, 2400);
+      }, 3600);
       countdownTimer = setInterval(() => {
         n -= 1;
         if (n <= 0) {
@@ -3345,7 +3844,7 @@
           if (countdownNum) countdownNum.textContent = n;
           playTone(440 + (3 - n) * 80, 440 + (3 - n) * 80, 0.08, "triangle", 0.06);
         }
-      }, 600);
+      }, 1000);
     }
 
     function renderMedals() {
@@ -3354,7 +3853,7 @@
       if (score >= 30 || phase >= 2) earned.push("🥈 Mestre Contêiner");
       if (score >= 60 || phase >= 3) earned.push("🥇 Piloto Isotank");
       if (score >= 100 || phase >= 4) earned.push("🏆 Lenda CESARI");
-      if (maxComboRun >= 3 || starsCollectedRun >= 5) earned.push("⭐ Caçador de Estrelas");
+      if (maxComboRun >= 3 || starsCollectedRun >= 5) earned.push("🪙 Caçador de Moedas");
       medalsRow.innerHTML = earned.map((m) => `<span class="medal-pill">${m}</span>`).join("");
     }
 
@@ -3375,8 +3874,15 @@
         weatherStars.push({ x: Math.random() * (width || 800), y: Math.random() * ((height || 420) * 0.65), r: 1 + Math.random() * 1.8, p: Math.random() * Math.PI * 2 });
       }
       weatherClouds = [];
-      for (let i = 0; i < 6; i++) {
-        weatherClouds.push({ x: Math.random() * (width || 800), y: 28 + Math.random() * 110, s: 0.75 + Math.random() * 0.7, v: 0.4 + Math.random() * 0.5 });
+      const cw = width || 800;
+      const ch = Math.max(180, (height || 420) - (groundHeight || 56));
+      for (let i = 0; i < 8; i++) {
+        weatherClouds.push({
+          x: (cw / 8) * i + Math.random() * 60,
+          y: 26 + Math.random() * Math.min(145, ch * 0.36),
+          s: 0.65 + Math.random() * 0.75,
+          v: 0.30 + Math.random() * 0.55
+        });
       }
     }
 
@@ -3407,7 +3913,7 @@
       sceneIndex = 0;
       weatherIndex = 0;
       frameCount = 0;
-      pipes = [];
+      pipes = []; betweenItems = [];
       popups = [];
       particles = [];
       screenShake = 0;
@@ -3456,22 +3962,27 @@
     }
 
     function startGame() {
-      if (gameState === "playing" && isCountingDown) return;
+      if (countdownTimer) { clearInterval(countdownTimer); countdownTimer = null; }
+      if (countdownFailsafe) { clearTimeout(countdownFailsafe); countdownFailsafe = null; }
+      isCountingDown = false;
       if (document.activeElement && typeof document.activeElement.blur === "function") {
         try { document.activeElement.blur(); } catch (e) {}
       }
       try { ensureAudio(); } catch (e) {}
       try {
-        ["tutorialOverlay", "onlineRankOverlay", "mpOverlay", "profileOverlay", "rankingOverlay", "pauseOverlay", "drawerMenu"].forEach((id) => {
+        ["tutorialOverlay", "onlineRankOverlay", "mpOverlay", "profileOverlay", "rankingOverlay", "pauseOverlay", "phaseUpOverlay", "exitConfirmOverlay", "byeOverlay", "drawerMenu"].forEach((id) => {
           const el = document.getElementById(id);
           if (el) el.classList.add("hidden");
         });
       } catch (e) {}
       try { resetGame(); } catch (e) { console.error("resetGame error:", e); }
       gameState = "playing";
-      if (startOverlay) { startOverlay.classList.add("hidden"); startOverlay.style.display = "none"; }
+      if (startOverlay) {
+        startOverlay.classList.add("hidden");
+        startOverlay.style.display = "";
+      }
       if (gameOverOverlay) gameOverOverlay.classList.add("hidden");
-      startCountdown(() => { flap(); });
+      try { startCountdown(() => { flap(); }); } catch (e) { isCountingDown = false; try { flap(); } catch (_) {} }
     }
     window.safeStartGame = startGame;
 
@@ -3481,10 +3992,11 @@
         return;
       }
       ensureAudio();
-      pipes = [];
+      pipes = []; betweenItems = [];
       popups = [];
       score = lastCheckpoint.score;
       pipesCleared = lastCheckpoint.pipesCleared;
+      cpPipesCleared = 0;
       phase = lastCheckpoint.phase;
       sceneIndex = lastCheckpoint.sceneIdx;
       weatherIndex = lastCheckpoint.weatherIdx;
@@ -3512,10 +4024,18 @@
       scoreValue.textContent = score;
       updatePhaseBadge();
       updatePowerBadges();
+      const _startOv = document.getElementById("startOverlay");
+      if (_startOv) { _startOv.classList.add("hidden"); _startOv.style.display = ""; }
+      ["exitConfirmOverlay", "profileOverlay", "tutorialOverlay", "onlineRankOverlay", "mpOverlay", "byeOverlay", "drawerMenu"].forEach((id) => {
+        const el = document.getElementById(id);
+        if (el) el.classList.add("hidden");
+      });
       pauseOverlay.classList.add("hidden");
       gameOverOverlay.classList.add("hidden");
+      if (pauseBtn) pauseBtn.textContent = "⏸";
       gameState = "playing";
-      showToast(`🚩 Retomado do CP ${checkpointsTotal}!`);
+      const cpMsg = checkpointsTotal > 0 ? `🚩 Retomado do CP ${checkpointsTotal}!` : `▶️ Retomado da Fase ${phase}!`;
+      showToast(cpMsg);
       startCountdown(() => { flap(); });
     }
 
@@ -3541,31 +4061,42 @@
 
     function spawnPipe() {
       const { gap } = getDifficulty();
-      const minTop = 44;
-      const maxTop = Math.max(minTop + 20, height - groundHeight - gap - 44);
-      const topHeight = Math.floor(minTop + Math.random() * (maxTop - minTop));
+      const usableH = Math.max(120, height - groundHeight);
+      const marginY = Math.max(72, Math.round(usableH * 0.16));
+      const minTop = marginY;
+      const maxTop = Math.max(minTop + 20, usableH - gap - marginY);
+      let topHeight = Math.floor(minTop + Math.random() * (maxTop - minTop));
+      if (pipes.length > 0) {
+        const prevTop = pipes[pipes.length - 1].topHeight;
+        const maxStep = Math.max(70, Math.round(usableH * 0.28));
+        topHeight = Math.round(Math.max(minTop, Math.min(maxTop, Math.max(prevTop - maxStep, Math.min(prevTop + maxStep, topHeight)))));
+      }
       spawnedPipesCount += 1;
       const roll = Math.random();
       let bonusObj = null;
-      if (spawnedPipesCount % 10 === 0) {
-        const edgeOffset = Math.random() < 0.5 ? 24 : Math.max(24, gap - 24);
+      if (phase === 1 && !boss1Triggered && !boss1Defeated && !bossPowerSpawnedThisRun && pipesCleared >= 62 && pipesCleared < 70) {
+        bossPowerSpawnedThisRun = true;
+        bonusObj = { kind: "bossPower", collected: false, offsetY: topHeight + gap / 2 };
+        if (typeof showToast === "function") showToast("💥 Poder especial à frente! Pegue!");
+      } else if (pipesCleared >= 14 && spawnedPipesCount % 26 === 0) {
+        const edgeOffset = Math.random() < 0.5 ? 22 : Math.max(22, gap - 22);
         bonusObj = { kind: "superCape", collected: false, offsetY: topHeight + edgeOffset };
         if (typeof showToast === "function") showToast("🦸 Super Poder à frente!");
       } else if (!bonusMode && pipesCleared >= 12 && (spawnedPipesCount - lastSecretPipe) >= 15 && roll < 0.025) {
         lastSecretPipe = spawnedPipesCount;
         bonusObj = { kind: "secretPortal", collected: false, offsetY: topHeight + gap / 2 };
         if (typeof showToast === "function") showToast("✨ Duto Secreto à frente!");
-      } else if (!hasShield && roll >= 0.025 && roll < 0.085) {
+      } else if (!hasShield && roll >= 0.025 && roll < 0.06) {
         bonusObj = { kind: "shield", collected: false, offsetY: topHeight + gap / 2 };
-      } else if (magnetTimer <= 0 && roll >= 0.085 && roll < 0.15) {
+      } else if (magnetTimer <= 0 && roll >= 0.06 && roll < 0.115) {
         bonusObj = { kind: "magnet", collected: false, offsetY: topHeight + gap / 2 };
-      } else if (slowTimer <= 0 && roll >= 0.15 && roll < 0.195) {
+      } else if (slowTimer <= 0 && roll >= 0.115 && roll < 0.14) {
         bonusObj = { kind: "slow", collected: false, offsetY: topHeight + gap / 2 };
-      } else if (turboTimer <= 0 && roll >= 0.195 && roll < 0.23) {
+      } else if (turboTimer <= 0 && roll >= 0.14 && roll < 0.16) {
         bonusObj = { kind: "turbo", collected: false, offsetY: topHeight + gap / 2 };
-      } else if (lives < MAX_LIVES && roll >= 0.23 && roll < 0.265) {
+      } else if (lives < MAX_LIVES && roll >= 0.16 && roll < 0.18) {
         bonusObj = { kind: "life", collected: false, offsetY: topHeight + gap / 2 };
-      } else if (roll < 0.65) {
+      } else if (roll < 0.34) {
         bonusObj = { kind: "star", collected: false, offsetY: topHeight + gap / 2 };
       }
       pipes.push({
@@ -3576,6 +4107,53 @@
         passed: false,
         bonus: bonusObj
       });
+      // v69: Moedas bem centralizadas no corredor seguro (longe das quinas dos dutos!) + caixas quebráveis e caixas secretas '?'
+      if (!bonusMode && !boss1Active) {
+        const diffNow = getDifficulty();
+        const cycleDist = Math.max(220, diffNow.speed * diffNow.interval);
+        const freeSpace = Math.max(120, cycleDist - PIPE_WIDTH);
+        // Centro EXATO entre este duto e o próximo, garantindo margem horizontal de segurança
+        const midX = width + 20 + PIPE_WIDTH + Math.round(freeSpace * 0.5);
+        // Corredor vertical alinhado à abertura do duto atual (evita quinas!)
+        const gapMinY = Math.max(72, topHeight + 42);
+        const gapMaxY = Math.max(gapMinY + 20, Math.min(usableH - 72, topHeight + gap - 42));
+        const safeMidY = Math.round((gapMinY + gapMaxY) * 0.5);
+
+        const isSafeFromCorners = (tx, ty) => {
+          for (const pp of pipes) {
+            if (tx > pp.x - 42 && tx < pp.x + PIPE_WIDTH + 42) {
+              if (ty < pp.topHeight + 42 || ty > pp.topHeight + pp.gap - 42) return false;
+            }
+          }
+          return true;
+        };
+
+        const pattern = Math.random();
+        if (pattern < 0.46) {
+          // 2 ou 3 moedas em linha horizontal bem no meio seguro entre os dutos
+          const count = freeSpace >= 210 && Math.random() < 0.45 ? 3 : 2;
+          const stepX = Math.min(30, Math.floor((freeSpace - 90) / Math.max(1, count - 1)));
+          for (let ci = 0; ci < count; ci++) {
+            const cx = midX + Math.round((ci - (count - 1) / 2) * stepX);
+            const cy = Math.max(gapMinY, Math.min(gapMaxY, safeMidY + (ci === 1 && count === 3 ? -8 : 0)));
+            if (isSafeFromCorners(cx, cy)) {
+              betweenItems.push({ kind: "coin", x: cx, y: cy, collected: false });
+            }
+          }
+        } else if (pattern < 0.88) {
+          // v69: Caixas quebráveis entre os dutos (maioria só para quebrar; poucas secretas '?' com vida/poder!)
+          const boxY = Math.max(gapMinY, Math.min(gapMaxY, safeMidY + Math.round((Math.random() - 0.5) * Math.min(32, gapMaxY - gapMinY))));
+          if (isSafeFromCorners(midX, boxY)) {
+            const isSecret = Math.random() < 0.28; // apenas ~28% das caixas dão vida ou poder!
+            betweenItems.push({ kind: isSecret ? "secretBox" : "woodBox", x: midX, y: boxY, collected: false });
+          }
+        } else {
+          // 1 moeda bônus isolada no centro seguro
+          if (isSafeFromCorners(midX, safeMidY)) {
+            betweenItems.push({ kind: "coin", x: midX, y: safeMidY, collected: false });
+          }
+        }
+      }
     }
 
     function triggerGameOver() {
@@ -3638,18 +4216,24 @@
     }
 
     function checkMilestones() {
-      const expectedCP = Math.floor(pipesCleared / PIPES_PER_CHECKPOINT);
-      if (expectedCP > checkpointsTotal) {
-        checkpointsTotal = expectedCP;
+      const targetCp = getPipesPerCheckpoint(phase);
+      if (cpPipesCleared >= targetCp) {
+        cpPipesCleared = 0;
+        checkpointsTotal += 1;
         checkpointsInScene += 1;
         if (checkpointsInScene >= 2) {
           checkpointsInScene = 0;
+          const prevDisplayPhase = getDisplayPhase(phase);
           phase += 1;
           sceneIndex = (sceneIndex + 1) % SCENE_LIST.length;
           weatherIndex = (weatherIndex + 1) % WEATHERS.length;
           soundPhase();
-          startMusic();
-          showToast(`Fase ${phase} · ${getCurrentObstacleType().label} · ${getCurrentWeather().label}!`);
+          if (typeof showPhaseUpPopup === "function") {
+            showPhaseUpPopup(prevDisplayPhase, phase);
+          } else {
+            startMusic();
+            showToast(`Fase ${getDisplayPhase(phase)}/${TOTAL_PHASES} · ${getCurrentObstacleType().label}!`);
+          }
         } else {
           soundCheckpoint();
           vibrate([45, 35, 65]);
@@ -3692,15 +4276,15 @@
         return;
       }
 
-      if (gameState !== "playing" || isPaused || isCountingDown) return;
+      if (gameState !== "playing" || isPaused || isCountingDown || boss1Intro) return;
 
       const baseDiff = getDifficulty();
       const speedMult = superTimer > 0 ? 1.95 : (turboTimer > 0 ? 1.55 : (slowTimer > 0 ? 0.65 : 1));
       const speed = baseDiff.speed * speedMult;
-      const interval = Math.max(48, Math.round(baseDiff.interval / (turboTimer > 0 ? 1.35 : 1)));
+      const interval = Math.max(66, Math.round(baseDiff.interval / (turboTimer > 0 ? 1.25 : 1)));
 
       frameCount += 1;
-      groundOffset = (groundOffset + speed) % 40;
+      if (!boss1Active) groundOffset = (groundOffset + speed) % 40;
 
       if (shieldCooldown > 0) shieldCooldown -= 1;
       if (blinkTimer > 0) blinkTimer -= 1;
@@ -3750,7 +4334,7 @@
               lives = Math.min(MAX_LIVES, lives + 1);
               if (window.v15SoundExtraLife) window.v15SoundExtraLife(); else soundShieldUp();
               updateLivesBadge();
-              popups.push({ x: bc.x, y: bc.y - 16, text: "100 MOEDAS! +1 ⭐", life: 64 });
+              popups.push({ x: bc.x, y: bc.y - 16, text: "100 MOEDAS! +1 ❤️", life: 64 });
             } else {
               if (window.v15SoundCoin) window.v15SoundCoin(); else soundBonus();
               popups.push({ x: bc.x, y: bc.y - 10, text: "+1 🪙", life: 28 });
@@ -3763,10 +4347,403 @@
         if (bonusTimer <= 0 || bonusCoins.length === 0) {
           exitBonusRoom();
         }
+      } else if (boss1Active) {
+        // v62: Arena ESTÁTICA sem tempo determinado — só passa se derrotar o chefão!
+        const playH = height - groundHeight;
+        const homeX = Math.max(width * 0.62, width - 135);
+        if (!boss1PosX) boss1PosX = homeX;
+
+        // v65: Movimento horizontal livre na arena do chefão (sem limite de acesso!)
+        if (boss1MoveLeft) { bird.x -= 4.2; boss1TargetX = null; }
+        if (boss1MoveRight) { bird.x += 4.2; boss1TargetX = null; }
+        if (boss1TargetX !== null) {
+          const dxMove = boss1TargetX - bird.x;
+          if (Math.abs(dxMove) > 4) bird.x += Math.sign(dxMove) * Math.min(4.6, Math.abs(dxMove) * 0.14);
+          else boss1TargetX = null;
+        }
+        bird.x = Math.max(28, Math.min(width - 28, bird.x));
+
+        // v65: Tubulações do chão surgem BEM mais devagar para dar espaço de pular no chefão
+        // v68: Arena limpa estilo Mario (sem tubulações aleatórias do chão)
+        if (false && boss1GroundTimer <= 0 && boss1GroundPipes.length < 2) {
+          boss1GroundTimer = 260 + Math.floor(Math.random() * 90);
+          const pw = 50;
+          const minX = 48;
+          const maxX = Math.max(minX + 40, width - 140);
+          const px = Math.floor(minX + Math.random() * (maxX - minX));
+          const maxRise = Math.max(66, Math.floor(playH * (0.24 + Math.random() * 0.14)));
+          boss1GroundPipes.push({
+            x: px,
+            w: pw,
+            h: 0,
+            targetH: maxRise,
+            state: "warn", // warn -> rise -> hold -> sink
+            timer: 105
+          });
+        }
+
+        // v63: Orbes de PODER (💥) surgem na arena para o jogador coletar e lançar no Urbino!
+        boss1PowerTimer -= 1;
+        if (boss1PowerTimer <= 0 && boss1PowerOrbs.length < 2 && bossPowerCharges < 3) {
+          boss1PowerTimer = 145 + Math.floor(Math.random() * 45);
+          const oy = Math.max(82, Math.min(playH - 96, 90 + Math.random() * (playH - 190)));
+          boss1PowerOrbs.push({
+            x: Math.max(width * 0.62, width - 180),
+            y: oy,
+            baseY: oy,
+            vx: -1.65,
+            phase: Math.random() * Math.PI * 2,
+            life: 460
+          });
+        }
+
+        // Chefão vem em direção ao jogador (patrol -> warn -> charge -> retreat)
+        boss1ChargeTimer -= 1;
+        if (boss1ChargeState === "patrol") {
+          const targetY = Math.max(76, Math.min(playH - 76, bird.y + Math.sin(frameCount * 0.05) * 44));
+          boss1PosX += (homeX - boss1PosX) * 0.06;
+          boss1PosY += (targetY - boss1PosY) * 0.045;
+          if (boss1ChargeTimer <= 0) {
+            boss1ChargeState = "warn";
+            boss1ChargeTimer = 52;
+            boss1ChargeTargetX = Math.max(64, Math.min(width - 96, bird.x));
+            boss1ChargeTargetY = Math.max(76, Math.min(playH - 76, bird.y));
+            boss1TauntText = "VOU TE PEGAR!";
+            boss1TauntTimer = 60;
+            if (typeof playBossAlertSound === "function") playBossAlertSound();
+          }
+        } else if (boss1ChargeState === "warn") {
+          // Recua levemente preparando a investida
+          boss1PosX += (homeX + 16 - boss1PosX) * 0.14;
+          boss1PosY += (boss1ChargeTargetY - boss1PosY) * 0.09;
+          if (boss1ChargeTimer <= 0) {
+            boss1ChargeState = "charge";
+            boss1ChargeTimer = 68;
+          }
+        } else if (boss1ChargeState === "charge") {
+          boss1PosX += (boss1ChargeTargetX - boss1PosX) * 0.042;
+          boss1PosY += (bird.y - boss1PosY) * 0.028;
+          if (boss1ChargeTimer <= 0 || Math.abs(boss1PosX - boss1ChargeTargetX) < 18) {
+            boss1ChargeState = "retreat";
+            boss1ChargeTimer = 75;
+          }
+        } else if (boss1ChargeState === "retreat") {
+          boss1PosX += (homeX - boss1PosX) * 0.06;
+          const restY = playH * 0.46 + Math.sin(frameCount * 0.05) * 32;
+          boss1PosY += (restY - boss1PosY) * 0.05;
+          if (boss1ChargeTimer <= 0 || Math.abs(boss1PosX - homeX) < 10) {
+            boss1ChargeState = "patrol";
+            boss1ChargeTimer = 235 + Math.floor(Math.random() * 70);
+          }
+        }
+
+        // Ataque 1: Carimbos giratórios "NEGADO!" mirados na altura do Galguinho
+        boss1ShotTimer -= 1;
+        if (boss1ShotTimer <= 0) {
+          boss1ShotTimer = 205;
+          const sx = (boss1PosX || width - 96) - 10;
+          const sy = boss1PosY || (height - groundHeight) * 0.5;
+          const aimDy = bird.y - sy;
+          const vx = -(speed * 0.72 + 0.4);
+          const vy = Math.max(-1.15, Math.min(1.15, aimDy / 110));
+          boss1Projectiles.push({ x: sx, y: sy, vx, vy, r: 16, rot: 0 });
+          boss1TauntText = BOSS1_TAUNTS[Math.floor(Math.random() * BOSS1_TAUNTS.length)];
+          boss1TauntTimer = 64;
+          if (typeof playBossAlertSound === "function") playBossAlertSound();
+        }
+        // Ataque 2: Onda de Choque "ORDEM DE PARADA!" que empurra o Galguinho
+        boss1WindTimer -= 1;
+        if (boss1WindTimer <= 0) {
+          boss1WindTimer = 420;
+          boss1Shockwave = { x: (boss1PosX || width - 78), y: boss1PosY || (height - groundHeight) * 0.5, r: 18, maxR: Math.max(width * 0.9, 520), pushed: false };
+          boss1TauntText = "PARADO AÍ!";
+          boss1TauntTimer = 70;
+          if (typeof showToast === "function") showToast("💨 Ordem de parada do URBINO!");
+          if (typeof vibrate === "function") vibrate([45, 25, 45]);
+        }
+        if (boss1TauntTimer > 0) boss1TauntTimer -= 1;
+      } else if (phase === 1 && !boss1Triggered && !boss1Defeated && !bonusMode && pipesCleared >= BOSS_URBINO_CONFIG.triggerPipe) {
+        triggerBoss1Intro();
+        return;
       } else if (frameCount % interval === 0) {
         spawnPipe();
       }
 
+      // v57: Atualiza disparos do Galguinho contra o Chefão + pisão na cabeça do Chefão
+      if (boss1Active) {
+        if (boss1HitFlash > 0) boss1HitFlash -= 1;
+        const bossXNow = boss1PosX || (width - 96);
+        const bossYNow = boss1PosY || (height - groundHeight) * 0.46;
+        for (let si = playerBossShots.length - 1; si >= 0; si--) {
+          const sh = playerBossShots[si];
+          sh.x += sh.vx;
+          const dy = bossYNow - sh.y;
+          sh.y += Math.max(-3.5, Math.min(3.5, dy * 0.12));
+          if (Math.hypot(sh.x - bossXNow, sh.y - bossYNow) < 58) {
+            playerBossShots.splice(si, 1);
+            if (typeof damageBoss1 === "function") damageBoss1("💥 ACERTOU!", "#f97316");
+            continue;
+          }
+          if (sh.x > width + 50) playerBossShots.splice(si, 1);
+        }
+        // Atualiza orbes de poder coletáveis na arena (v63)
+        for (let oi = boss1PowerOrbs.length - 1; oi >= 0; oi--) {
+          const orb = boss1PowerOrbs[oi];
+          orb.x += orb.vx;
+          orb.phase += 0.1;
+          orb.y = orb.baseY + Math.sin(orb.phase) * 18;
+          orb.life -= 1;
+          if (Math.hypot(bird.x - orb.x, bird.y - orb.y) < bird.radius + 28) {
+            boss1PowerOrbs.splice(oi, 1);
+            bossPowerCharges = Math.min(5, bossPowerCharges + 1);
+            if (typeof updateBossAmmoUI === "function") updateBossAmmoUI();
+            if (typeof spawnParticles === "function") spawnParticles(orb.x, orb.y, "#facc15", 14);
+            popups.push({ x: orb.x, y: orb.y - 18, text: "💥 PODER DISPARADO!", life: 56 });
+            if (typeof fireBossPower === "function") fireBossPower();
+            continue;
+          }
+          if (orb.life <= 0 || orb.x < -36) boss1PowerOrbs.splice(oi, 1);
+        }
+
+        // v63: Pisão em cima da cabeça do chefão bem mais generoso e seguro!
+        const canStomp = bird.velocity >= -1.2 && Math.abs(bird.x - bossXNow) < 76 && bird.y > bossYNow - 94 && bird.y < bossYNow - 2;
+        if (canStomp) {
+          bird.velocity = JUMP_FORCE * 1.05;
+          blinkTimer = Math.max(blinkTimer, 68);
+          boss1PosX = Math.min(Math.max(width - 86, width * 0.78), boss1PosX + 46);
+          boss1ChargeState = "retreat";
+          boss1ChargeTimer = 65;
+          if (typeof damageBoss1 === "function") damageBoss1("👟 PISÃO!", "#facc15");
+        } else if (Math.hypot(bird.x - bossXNow, bird.y - bossYNow) < bird.radius + 36) {
+          if (!(turboTimer > 0 || superTimer > 0 || shieldCooldown > 0 || blinkTimer > 0)) {
+            if (hasShield) {
+              hasShield = false;
+              shieldCooldown = 36;
+              soundShieldBreak();
+              updatePowerBadges();
+              bird.velocity = JUMP_FORCE * 0.65;
+              popups.push({ x: bird.x, y: bird.y - 24, text: "🛡 Escudo bloqueou!", life: 48 });
+            } else {
+              loseOneLife();
+            }
+          }
+        }
+        // Atualiza tubulações que surgem do chão na arena estática
+        const playHNow = height - groundHeight;
+        for (let gi = boss1GroundPipes.length - 1; gi >= 0; gi--) {
+          const gp = boss1GroundPipes[gi];
+          if (gp.state === "warn") {
+            gp.timer -= 1;
+            if (gp.timer <= 0) {
+              gp.state = "rise";
+              if (typeof soundPhase === "function") soundPhase();
+            }
+          } else if (gp.state === "rise") {
+            gp.h += Math.max(2.6, (gp.targetH - gp.h) * 0.08);
+            if (gp.h >= gp.targetH - 1.5) {
+              gp.h = gp.targetH;
+              gp.state = "hold";
+              gp.timer = 62;
+            }
+          } else if (gp.state === "hold") {
+            gp.timer -= 1;
+            if (gp.timer <= 0) gp.state = "sink";
+          } else if (gp.state === "sink") {
+            gp.h -= 2.8;
+            if (gp.h <= 0) {
+              boss1GroundPipes.splice(gi, 1);
+              continue;
+            }
+          }
+          if (gp.h > 8) {
+            const topY = playHNow - gp.h;
+            const padG = 5;
+            const hitGX = bird.x + bird.radius - padG > gp.x && bird.x - bird.radius + padG < gp.x + gp.w;
+            const hitGY = bird.y + bird.radius - padG > topY;
+            if (hitGX && hitGY) {
+              if (!(turboTimer > 0 || superTimer > 0 || shieldCooldown > 0 || blinkTimer > 0)) {
+                if (hasShield) {
+                  hasShield = false;
+                  shieldCooldown = 32;
+                  soundShieldBreak();
+                  updatePowerBadges();
+                  bird.velocity = JUMP_FORCE * 0.8;
+                  popups.push({ x: bird.x, y: bird.y - 24, text: "🛡 Escudo protegeu!", life: 48 });
+                } else {
+                  if (loseOneLife()) return;
+                }
+              }
+            }
+          }
+        }
+      }
+      // Atualiza barreiras do Chefão da Fase 1
+      if (boss1Active) {
+        const bossSpeed = speed * 0.72;
+        // Atualiza onda de choque (empurra levemente o Galguinho)
+        if (boss1Shockwave) {
+          boss1Shockwave.r += 7;
+          const distSw = Math.hypot(bird.x - boss1Shockwave.x, bird.y - boss1Shockwave.y);
+          if (!boss1Shockwave.pushed && Math.abs(distSw - boss1Shockwave.r) < 18) {
+            boss1Shockwave.pushed = true;
+            if (!(turboTimer > 0 || superTimer > 0)) {
+              const pushDir = bird.y < boss1Shockwave.y ? -1 : 1;
+              bird.velocity += pushDir * 2.2;
+              popups.push({ x: bird.x, y: bird.y - 24, text: "💨 EMPURRÃO!", life: 42 });
+              if (typeof spawnParticles === "function") spawnParticles(bird.x, bird.y, "#fde047", 10);
+            }
+          }
+          if (boss1Shockwave.r >= boss1Shockwave.maxR) boss1Shockwave = null;
+        }
+        // Atualiza projéteis/carimbos "NEGADO!"
+        for (let pi = boss1Projectiles.length - 1; pi >= 0; pi--) {
+          const pr = boss1Projectiles[pi];
+          pr.x += pr.vx;
+          pr.y += pr.vy;
+          pr.rot += 0.16;
+          if (Math.hypot(bird.x - pr.x, bird.y - pr.y) < bird.radius + pr.r - 4) {
+            boss1Projectiles.splice(pi, 1);
+            if (!(turboTimer > 0 || superTimer > 0 || shieldCooldown > 0 || blinkTimer > 0)) {
+              if (hasShield) {
+                hasShield = false;
+                shieldCooldown = 30;
+                soundShieldBreak();
+                updatePowerBadges();
+                popups.push({ x: bird.x, y: bird.y - 22, text: "🛡 Escudo bloqueou!", life: 46 });
+              } else {
+                loseOneLife();
+              }
+            } else {
+              if (typeof spawnParticles === "function") spawnParticles(pr.x, pr.y, "#facc15", 10);
+            }
+            continue;
+          }
+          if (pr.x < -50 || pr.y < -50 || pr.y > height + 50) boss1Projectiles.splice(pi, 1);
+        }
+        for (let bi = boss1Obstacles.length - 1; bi >= 0; bi--) {
+          const bo = boss1Obstacles[bi];
+          bo.x -= bossSpeed;
+          if (bo.oscAmp > 0) {
+            const minT2 = 40;
+            const maxT2 = Math.max(minT2 + 12, height - groundHeight - bo.gap - 40);
+            bo.topH = Math.max(minT2, Math.min(maxT2, bo.baseTopH + Math.sin(frameCount * 0.04 + bo.oscPhase) * bo.oscAmp));
+          }
+          if (!bo.passed && bo.x + bo.w < bird.x) {
+            bo.passed = true;
+            boss1WavesCleared += 1;
+            score += 2;
+            scoreValue.textContent = score;
+            const _bhp = document.getElementById("bossHudPill");
+            if (typeof updateBossHudPill === "function") updateBossHudPill();
+            popups.push({ x: bird.x, y: bird.y - 22, text: `🔥 ${boss1WavesCleared}/${BOSS_URBINO_CONFIG.totalWaves}!`, life: 44 });
+            if (typeof soundBonus === "function") soundBonus();
+            // v62: Sem tempo/limite de ondas — só passa se derrotar o chefão!
+          }
+          const padB = 6;
+          const hitBX = bird.x + bird.radius - padB > bo.x && bird.x - bird.radius + padB < bo.x + bo.w;
+          const hitBT = bird.y - bird.radius + padB < bo.topH;
+          const hitBB = bird.y + bird.radius - padB > bo.topH + bo.gap;
+          if (hitBX && (hitBT || hitBB)) {
+            if (!(turboTimer > 0 || superTimer > 0 || shieldCooldown > 0 || blinkTimer > 0)) {
+              if (hasShield) {
+                hasShield = false;
+                shieldCooldown = 30;
+                soundShieldBreak();
+                updatePowerBadges();
+                popups.push({ x: bird.x, y: bird.y - 26, text: "Escudo protegeu!", life: 50 });
+              } else {
+                if (loseOneLife()) return;
+              }
+            }
+          }
+          if (bo.x + bo.w < -40) boss1Obstacles.splice(bi, 1);
+        }
+      }
+
+      // v66: Move e coleta estrelinhas/moedas livres entre os dutos
+      for (let bi = betweenItems.length - 1; bi >= 0; bi--) {
+        const it = betweenItems[bi];
+        it.x -= speed;
+        if (!it.collected) {
+          let iy = it.y + Math.sin(frameCount * 0.1 + bi) * 5;
+          if ((magnetTimer > 0 || superTimer > 0) && it.kind !== "woodBox" && it.kind !== "secretBox") {
+            const dist = Math.hypot(bird.x - it.x, bird.y - iy);
+            if (dist < (superTimer > 0 ? 220 : 175)) {
+              it.y += (bird.y - iy) * 0.16;
+              it.x += (bird.x - it.x) * 0.12;
+              iy = it.y;
+            }
+          }
+          if (Math.hypot(bird.x - it.x, bird.y - iy) < bird.radius + 20) {
+            it.collected = true;
+            if (it.kind === "woodBox") {
+              score += 2;
+              scoreValue.textContent = score;
+              if (typeof soundCrash === "function") soundBonus();
+              spawnParticles(it.x, iy, "#b45309", 10);
+              spawnParticles(it.x, iy, "#d97706", 6);
+              popups.push({ x: it.x, y: iy - 14, text: "💥 +2", life: 36 });
+            } else if (it.kind === "secretBox") {
+              const r = Math.random();
+              spawnParticles(it.x, iy, "#facc15", 14);
+              if (r < 0.24 && lives < MAX_LIVES) {
+                lives = Math.min(MAX_LIVES, lives + 1);
+                if (window.v15SoundExtraLife) window.v15SoundExtraLife(); else soundShieldUp();
+                if (typeof updateLivesBadge === "function") updateLivesBadge();
+                popups.push({ x: it.x, y: iy - 16, text: "❤️ +1 VIDA!", life: 60 });
+              } else if (r < 0.48) {
+                hasShield = true;
+                soundShieldUp();
+                popups.push({ x: it.x, y: iy - 14, text: "🛡 ESCUDO!", life: 54 });
+              } else if (r < 0.68) {
+                magnetTimer = 420;
+                soundPowerUp();
+                popups.push({ x: it.x, y: iy - 14, text: "🧲 ÍMÃ 7s!", life: 54 });
+              } else if (r < 0.84) {
+                slowTimer = 240;
+                soundPowerUp();
+                popups.push({ x: it.x, y: iy - 14, text: "⏳ LENTO!", life: 54 });
+              } else if (r < 0.94) {
+                turboTimer = 180;
+                soundPowerUp();
+                popups.push({ x: it.x, y: iy - 14, text: "⚡ TURBO!", life: 54 });
+              } else {
+                superTimer = 360;
+                if (window.v15SoundExtraLife) window.v15SoundExtraLife(); else soundPowerUp();
+                popups.push({ x: it.x, y: iy - 16, text: "🦸 SUPER CAPA!", life: 64 });
+              }
+              if (typeof updatePowerBadges === "function") updatePowerBadges();
+            } else if (it.kind === "coin") {
+              coins += 1;
+              score += 1;
+              scoreValue.textContent = score;
+              if (coins % 100 === 0) {
+                lives = Math.min(MAX_LIVES, lives + 1);
+                if (window.v15SoundExtraLife) window.v15SoundExtraLife(); else soundShieldUp();
+                updateLivesBadge();
+                popups.push({ x: it.x, y: iy - 16, text: "100 MOEDAS! +1 VIDA ❤️", life: 64 });
+              } else {
+                if (window.v15SoundCoin) window.v15SoundCoin(); else soundBonus();
+                popups.push({ x: it.x, y: iy - 10, text: "+1 🪙", life: 32 });
+              }
+              spawnParticles(it.x, iy, "#facc15", 8);
+              if (typeof updateCoinsBadge === "function") updateCoinsBadge();
+            } else {
+              starCombo += 1;
+              starsCollectedRun += 1;
+              if (starCombo > maxComboRun) maxComboRun = starCombo;
+              const mult = Math.min(3, starCombo);
+              score += mult;
+              scoreValue.textContent = score;
+              soundBonus();
+              spawnParticles(it.x, iy, "#fde047", 10);
+              popups.push({ x: it.x, y: iy - 12, text: mult > 1 ? `🪙 x${mult}!` : "+1 🪙", life: 42 });
+              if (typeof updateComboBadge === "function") updateComboBadge();
+            }
+          }
+        }
+        if (it.collected || it.x < -40) betweenItems.splice(bi, 1);
+      }
       for (let i = pipes.length - 1; i >= 0; i--) {
         const pipe = pipes[i];
         pipe.x -= speed;
@@ -3785,7 +4762,14 @@
           const collectRadius = isSuperItem ? bird.radius + 14 : ((pipe.bonus.kind === "star" && (magnetTimer > 0 || superTimer > 0)) ? bird.radius + 36 : bird.radius + 19);
           if (Math.hypot(bird.x - bx, bird.y - by) < collectRadius) {
             pipe.bonus.collected = true;
-            if (pipe.bonus.kind === "shield") {
+            if (pipe.bonus.kind === "bossPower") {
+              bossPowerCharges = Math.min(5, bossPowerCharges + 3);
+              if (window.v15SoundExtraLife) window.v15SoundExtraLife(); else soundPowerUp();
+              if (typeof spawnParticles === "function") spawnParticles(bx, by, "#f97316", 18);
+              if (typeof updateBossAmmoUI === "function") updateBossAmmoUI();
+              if (typeof showToast === "function") showToast(`💥 Poder especial guardado (${bossPowerCharges})!`);
+              popups.push({ x: bx, y: by - 16, text: `💥 +3 PODER (${bossPowerCharges})`, life: 60 });
+            } else if (pipe.bonus.kind === "shield") {
               hasShield = true;
               soundShieldUp();
               popups.push({ x: bx, y: by - 12, text: "🛡 ESCUDO!", life: 52 });
@@ -3806,7 +4790,7 @@
               soundShieldUp();
               updateLivesBadge();
               spawnParticles(bx, by, "#facc15", 14);
-              popups.push({ x: bx, y: by - 14, text: "⭐ +1 ESTRELA!", life: 56 });
+              popups.push({ x: bx, y: by - 14, text: "❤️ +1 VIDA!", life: 56 });
             } else if (pipe.bonus.kind === "superCape") {
               superTimer = 300; // 5s de Super Poder veloz!
               if (window.v15SoundExtraLife) window.v15SoundExtraLife(); else soundPowerUp();
@@ -3829,7 +4813,7 @@
               soundBonus();
               vibrate(25);
               spawnParticles(bx, by, "#facc15", 12);
-              const starMsg = recoveredStar ? `+${gained} pts (+1 ⭐!)` : (mult > 1 ? `+${gained} ★ x${mult}!` : `+${gained} ★`);
+              const starMsg = recoveredStar ? `+${gained} pts (+1 ❤️!)` : (mult > 1 ? `+${gained} 🪙 x${mult}!` : `+${gained} 🪙`);
               popups.push({ x: bx, y: by - 10, text: starMsg, life: 48 });
               updateComboBadge();
             }
@@ -3840,6 +4824,7 @@
         if (!pipe.passed && pipe.x + PIPE_WIDTH < bird.x - bird.radius) {
           pipe.passed = true;
           pipesCleared += 1;
+            cpPipesCleared += 1;
           score += (turboTimer > 0 || superTimer > 0) ? 2 : 1;
           scoreValue.textContent = score;
           soundScore();
@@ -3884,7 +4869,9 @@
         bird.velocity = 0;
       } else if (bird.y + bird.radius >= height - groundHeight) {
         bird.y = height - groundHeight - bird.radius;
-        if (turboTimer > 0 || superTimer > 0 || hasShield || shieldCooldown > 0) {
+        if (typeof boss1Active !== "undefined" && boss1Active) {
+          bird.velocity = 0; // v68: Chão firme estilo Mario na fase do chefão!
+        } else if (turboTimer > 0 || superTimer > 0 || hasShield || shieldCooldown > 0) {
           if (hasShield) {
             hasShield = false;
             shieldCooldown = 30;
@@ -3952,6 +4939,38 @@
       ctx.restore();
     }
 
+    // Nuvens fofas em paralaxe para todos os cenários e climas (v43)
+    function drawSceneClouds(weatherId) {
+      const palette = {
+        sol:       { top: "rgba(255, 255, 255, 0.76)", shadow: "rgba(186, 230, 253, 0.42)" },
+        amanhecer: { top: "rgba(255, 237, 213, 0.66)", shadow: "rgba(251, 146, 60, 0.30)" },
+        nublado:   { top: "rgba(241, 245, 249, 0.72)", shadow: "rgba(100, 116, 139, 0.40)" },
+        chuvoso:   { top: "rgba(148, 163, 184, 0.62)", shadow: "rgba(51, 65, 85, 0.46)" },
+        noturno:   { top: "rgba(148, 163, 184, 0.28)", shadow: "rgba(30, 41, 59, 0.24)" }
+      }[weatherId] || { top: "rgba(255, 255, 255, 0.68)", shadow: "rgba(186, 230, 253, 0.35)" };
+
+      for (const c of weatherClouds) {
+        ctx.save();
+        ctx.translate(c.x, c.y);
+        ctx.scale(c.s, c.s);
+        // Sombra suave inferior
+        ctx.fillStyle = palette.shadow;
+        ctx.beginPath();
+        ctx.ellipse(20, 10, 32, 10, 0, 0, Math.PI * 2);
+        ctx.fill();
+        // Camada principal fofa
+        ctx.fillStyle = palette.top;
+        ctx.beginPath();
+        ctx.arc(0, 2, 16, 0, Math.PI * 2);
+        ctx.arc(16, -7, 20, 0, Math.PI * 2);
+        ctx.arc(34, -2, 18, 0, Math.PI * 2);
+        ctx.arc(46, 5, 13, 0, Math.PI * 2);
+        ctx.arc(20, 6, 16, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      }
+    }
+
     function drawBackground() {
       const scene = getCurrentScene();
       const skyBottomY = height - groundHeight;
@@ -4005,20 +5024,10 @@
         ctx.beginPath();
         ctx.arc(width - 65, 49, 16, 0, Math.PI * 2);
         ctx.fill();
-      } else if (weather.id === "nublado") {
-        ctx.fillStyle = "rgba(226, 232, 240, 0.50)";
-        for (const c of weatherClouds) {
-          ctx.save();
-          ctx.translate(c.x, c.y);
-          ctx.scale(c.s, c.s);
-          ctx.beginPath();
-          ctx.arc(0, 0, 18, 0, Math.PI * 2);
-          ctx.arc(18, -7, 22, 0, Math.PI * 2);
-          ctx.arc(38, 0, 17, 0, Math.PI * 2);
-          ctx.fill();
-          ctx.restore();
-        }
-      } else if (weather.id === "chuvoso") {
+      }
+      // Nuvens visíveis em TODOS os cenários e climas
+      drawSceneClouds(weather.id);
+      if (weather.id === "chuvoso") {
         ctx.strokeStyle = "rgba(186, 230, 253, 0.68)";
         ctx.lineWidth = 1.6;
         ctx.beginPath();
@@ -4208,6 +5217,70 @@
     }
 
     function drawBonuses() {
+      // v66: Desenha estrelas e moedas flutuando livres entre os dutos
+      for (let bi = 0; bi < betweenItems.length; bi++) {
+        const it = betweenItems[bi];
+        if (it.collected) continue;
+        const iy = it.y + Math.sin(frameCount * 0.1 + bi) * 5;
+        ctx.save();
+        ctx.translate(it.x, iy);
+        if (it.kind === "woodBox") {
+          ctx.fillStyle = "#92400e";
+          ctx.strokeStyle = "#451a03";
+          ctx.lineWidth = 2.2;
+          ctx.fillRect(-15, -15, 30, 30);
+          ctx.strokeRect(-15, -15, 30, 30);
+          ctx.fillStyle = "#d97706";
+          ctx.fillRect(-12, -12, 24, 24);
+          ctx.strokeStyle = "#78350f";
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          ctx.moveTo(-12, -12); ctx.lineTo(12, 12);
+          ctx.moveTo(12, -12); ctx.lineTo(-12, 12);
+          ctx.stroke();
+        } else if (it.kind === "secretBox") {
+          ctx.fillStyle = "rgba(250, 204, 21, 0.32)";
+          ctx.beginPath(); ctx.arc(0, 0, 22 + Math.sin(frameCount * 0.14) * 2, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = "#f59e0b";
+          ctx.strokeStyle = "#fef08a";
+          ctx.lineWidth = 2.6;
+          ctx.fillRect(-16, -16, 32, 32);
+          ctx.strokeRect(-16, -16, 32, 32);
+          ctx.fillStyle = "#78350f";
+          ctx.fillRect(-13, -13, 3, 3); ctx.fillRect(10, -13, 3, 3);
+          ctx.fillRect(-13, 10, 3, 3); ctx.fillRect(10, 10, 3, 3);
+          ctx.fillStyle = "#ffffff";
+          ctx.font = "900 20px sans-serif";
+          ctx.textAlign = "center";
+          ctx.textBaseline = "middle";
+          ctx.fillText("?", 0, 1);
+        } else if (it.kind === "coin") {
+          const rx = Math.max(3, Math.abs(Math.cos(frameCount * 0.1 + it.x * 0.02)) * 10);
+          ctx.fillStyle = "rgba(250, 204, 21, 0.28)";
+          ctx.beginPath(); ctx.arc(0, 0, 15, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = "#facc15";
+          ctx.strokeStyle = "#854d0e";
+          ctx.lineWidth = 2;
+          ctx.beginPath(); ctx.ellipse(0, 0, rx, 11, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        } else {
+          ctx.rotate(frameCount * 0.05);
+          ctx.fillStyle = "rgba(254, 240, 138, 0.32)";
+          ctx.beginPath(); ctx.arc(0, 0, 17, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = "#facc15";
+          ctx.strokeStyle = "#854d0e";
+          ctx.lineWidth = 1.8;
+          ctx.beginPath();
+          for (let s = 0; s < 5; s++) {
+            const a = (Math.PI * 2 / 5) * s - Math.PI / 2;
+            const b = a + Math.PI / 5;
+            if (s === 0) ctx.moveTo(Math.cos(a) * 12, Math.sin(a) * 12);
+            else ctx.lineTo(Math.cos(a) * 12, Math.sin(a) * 12);
+            ctx.lineTo(Math.cos(b) * 5, Math.sin(b) * 5);
+          }
+          ctx.closePath(); ctx.fill(); ctx.stroke();
+        }
+        ctx.restore();
+      }
       for (const pipe of pipes) {
         if (!pipe.bonus || pipe.bonus.collected) continue;
         const bx = pipe.x + PIPE_WIDTH / 2;
@@ -4215,6 +5288,28 @@
         ctx.save();
         ctx.translate(bx, by);
 
+        if (pipe.bonus.kind === "bossPower") {
+          ctx.save();
+          ctx.rotate(frameCount * 0.1);
+          ctx.strokeStyle = "rgba(253, 224, 71, 0.85)";
+          ctx.lineWidth = 2.6;
+          for (let ray = 0; ray < 6; ray++) {
+            const a = (Math.PI * 2 / 6) * ray;
+            ctx.beginPath();
+            ctx.moveTo(Math.cos(a) * 14, Math.sin(a) * 14);
+            ctx.lineTo(Math.cos(a) * 23, Math.sin(a) * 23);
+            ctx.stroke();
+          }
+          ctx.restore();
+          ctx.fillStyle = "rgba(249, 115, 22, 0.42)";
+          ctx.beginPath(); ctx.arc(0, 0, 21, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = "#ea580c"; ctx.strokeStyle = "#fef08a"; ctx.lineWidth = 2.6;
+          ctx.beginPath(); ctx.arc(0, 0, 15, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+          ctx.font = "16px sans-serif"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+          ctx.fillText("💥", 0, 1);
+          ctx.restore();
+          continue;
+        }
         if (pipe.bonus.kind === "shield") {
           ctx.fillStyle = "rgba(56, 189, 248, 0.35)";
           ctx.beginPath();
@@ -4290,17 +5385,15 @@
           continue;
         }
 
-        ctx.rotate(frameCount * 0.04);
-        ctx.fillStyle = "#facc15"; ctx.strokeStyle = "#854d0e"; ctx.lineWidth = 2;
-        ctx.beginPath();
-        for (let i = 0; i < 5; i++) {
-          const a1 = (i * 2 * Math.PI) / 5 - Math.PI / 2;
-          const a2 = a1 + Math.PI / 5;
-          if (i === 0) ctx.moveTo(Math.cos(a1) * 13, Math.sin(a1) * 13);
-          else ctx.lineTo(Math.cos(a1) * 13, Math.sin(a1) * 13);
-          ctx.lineTo(Math.cos(a2) * 6, Math.sin(a2) * 6);
+        const coinRx = Math.max(4, Math.abs(Math.cos(frameCount * 0.09 + bx * 0.02)) * 13);
+        ctx.fillStyle = "#facc15"; ctx.strokeStyle = "#854d0e"; ctx.lineWidth = 2.2;
+        ctx.beginPath(); ctx.ellipse(0, 0, coinRx, 14, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        if (coinRx > 7) {
+          ctx.fillStyle = "#854d0e";
+          ctx.font = "900 12px sans-serif";
+          ctx.textAlign = "center"; ctx.textBaseline = "middle";
+          ctx.fillText("$", 0, 1);
         }
-        ctx.closePath(); ctx.fill(); ctx.stroke();
         ctx.restore();
       }
     }
@@ -4604,6 +5697,7 @@
       drawFriendGhost();
       drawPlayer();
       drawParticles();
+      drawBoss1Scene();
       drawPopups();
       ctx.restore();
     }
@@ -4665,24 +5759,6 @@
         if (musicVolVal) musicVolVal.textContent = val + "%";
         if (musicVolume > 0 && musicEnabled) { if (gameState === "start") startMenuMusic(); else if (gameState === "playing" && !isPaused) startMusic(); }
         if (musicVolume === 0) stopMusic();
-      });
-    }
-
-    const startMusicToggleBtn = document.getElementById("startMusicToggleBtn");
-    if (startMusicToggleBtn) {
-      startMusicToggleBtn.addEventListener("click", (e) => {
-        e.stopPropagation();
-        musicEnabled = !musicEnabled;
-        musicBtn.style.opacity = musicEnabled ? "1" : "0.5";
-      if (typeof updateStartMusicBtn === "function") updateStartMusicBtn();
-        updateStartMusicBtn();
-        if (musicEnabled) {
-          ensureAudio();
-          if (gameState === "start") startMenuMusic();
-          else if (gameState === "playing" && !isPaused) startMusic();
-        } else {
-          stopMusic();
-        }
       });
     }
     musicBtn.addEventListener("click", () => {
@@ -4753,10 +5829,20 @@
       flap();
     });
 
+    function isAnyBlockingModalOpen() {
+      const ids = ["profileOverlay", "tutorialOverlay", "onlineRankOverlay", "mpOverlay", "phaseUpOverlay", "bossIntroBanner"];
+      return ids.some((id) => {
+        const el = document.getElementById(id);
+        return el && !el.classList.contains("hidden");
+      });
+    }
+
     window.addEventListener("keydown", (e) => {
+      const tag = document.activeElement && document.activeElement.tagName;
+      if (tag === "INPUT" || tag === "TEXTAREA") return;
+      if (isAnyBlockingModalOpen()) return;
       if (e.code === "KeyP") { togglePause(); return; }
       if (e.code === "Space" || e.code === "ArrowUp") {
-        if (document.activeElement && (document.activeElement.tagName === "INPUT" || document.activeElement.tagName === "TEXTAREA")) return;
         e.preventDefault();
         if (drawerMenu) drawerMenu.classList.add("hidden");
         if (gameState !== "playing" || isPaused || isCountingDown) return;
@@ -4952,7 +6038,7 @@
     const fsBtn = document.getElementById("fullscreenBtn");
     function enterFullscreen() {
       const el = document.documentElement;
-      if (document.fullscreenElement || document.webkitFullscreenElement) return;
+      if (!el || document.fullscreenElement || document.webkitFullscreenElement) return;
       const req = el.requestFullscreen || el.webkitRequestFullscreen || el.msRequestFullscreen;
       if (req) {
         try {
@@ -5159,6 +6245,40 @@
       renderRoster();
     }
 
+    const PEER_CONFIG = {
+      debug: 1,
+      config: {
+        iceServers: [
+          { urls: "stun:stun.l.google.com:19302" },
+          { urls: "stun:stun1.l.google.com:19302" },
+          { urls: "stun:stun2.l.google.com:19302" },
+          { urls: "stun:stun.services.mozilla.com" }
+        ]
+      }
+    };
+
+    function bindPeerAutoReconnect(p, onErrorCb) {
+      p.on("disconnected", () => {
+        if (p && !p.destroyed) {
+          setMpStatus("🔄 Reconectando à sala...");
+          setTimeout(() => {
+            if (p && !p.destroyed && p.disconnected) {
+              try { p.reconnect(); } catch (e) {}
+            }
+          }, 1200);
+        }
+      });
+      p.on("error", (err) => {
+        if (typeof onErrorCb === "function") onErrorCb(err);
+      });
+    }
+
+    document.addEventListener("visibilitychange", () => {
+      if (document.visibilityState === "visible" && peerInstance && !peerInstance.destroyed && peerInstance.disconnected) {
+        try { peerInstance.reconnect(); } catch (e) {}
+      }
+    });
+
     function hostRoom() {
       if (typeof Peer === "undefined") {
         setMpStatus("⚠️ Sem conexão online para campeonato agora.");
@@ -5170,20 +6290,41 @@
       currentRoomCode = genRoomCode();
       myPeerId = currentRoomCode;
       if (mpRoomCodeEl) mpRoomCodeEl.textContent = currentRoomCode;
-      setMpStatus("⏳ Aguardando até 3 amigos entrarem (1/4)...");
-      peerInstance = new Peer(currentRoomCode);
+      setMpStatus("⏳ Criando sala online...");
+      peerInstance = new Peer(currentRoomCode, PEER_CONFIG);
+      peerInstance.on("open", () => {
+        setMpStatus(`🟢 Sala pronta! Aguardando amigos (1/4)...`);
+        renderRoster();
+      });
       peerInstance.on("connection", (conn) => setupConnection(conn));
-      peerInstance.on("error", () => setMpStatus("⚠️ Não foi possível conectar. Tente novamente."));
+      bindPeerAutoReconnect(peerInstance, (err) => {
+        const t = err && err.type;
+        if (t === "unavailable-id") {
+          setTimeout(hostRoom, 300);
+        } else if (t === "network" || t === "server-error" || t === "socket-error") {
+          setMpStatus("⚠️ Oscilação de rede. Reconectando...");
+        } else {
+          setMpStatus("⚠️ Erro ao criar sala. Tente novamente.");
+        }
+      });
       renderRoster();
     }
 
-    function joinRoom(code) {
+    function joinRoom(code, retryLeft = 2) {
       const clean = (code || "").trim().toUpperCase();
-      if (!clean) return;
+      if (!clean) {
+        setMpStatus("⚠️ Digite o código da sala (ex.: GALGO-1234).");
+        return;
+      }
+      // Impede o anfitrião de destruir a própria sala ao clicar em "Entrar" com o mesmo código!
+      if (isHost && clean === currentRoomCode && peerInstance && !peerInstance.destroyed) {
+        setMpStatus("✅ Você já é o anfitrião desta sala! Envie o link aos amigos.");
+        return;
+      }
       if (typeof Peer === "undefined") {
         if (typeof window.loadPeerJsOnDemand === "function") {
           setMpStatus("⏳ Carregando módulo online...");
-          window.loadPeerJsOnDemand().then(() => joinRoom(clean)).catch(() => {
+          window.loadPeerJsOnDemand().then(() => joinRoom(clean, retryLeft)).catch(() => {
             setMpStatus("⚠️ Sem conexão online agora.");
           });
         } else {
@@ -5196,14 +6337,27 @@
       isHost = false;
       currentRoomCode = clean;
       if (mpRoomCodeEl) mpRoomCodeEl.textContent = currentRoomCode;
-      setMpStatus("🔄 Entrando na sala...");
-      peerInstance = new Peer();
+      setMpStatus(retryLeft < 2 ? `🔄 Tentando novamente (${clean})...` : "🔄 Entrando na sala...");
+      peerInstance = new Peer(undefined, PEER_CONFIG);
       peerInstance.on("open", (id) => {
         myPeerId = id;
-        const conn = peerInstance.connect(clean);
+        const conn = peerInstance.connect(clean, { reliable: true });
         setupConnection(conn);
       });
-      peerInstance.on("error", () => setMpStatus("⚠️ Sala não encontrada. Confira o código."));
+      bindPeerAutoReconnect(peerInstance, (err) => {
+        const t = err && err.type;
+        if (t === "peer-unavailable") {
+          if (retryLeft > 0) {
+            setTimeout(() => joinRoom(clean, retryLeft - 1), 1600);
+          } else {
+            setMpStatus("⚠️ Sala não encontrada. Peça para o anfitrião deixar a tela do jogo aberta.");
+          }
+        } else if (t === "network" || t === "server-error" || t === "socket-error") {
+          setMpStatus("⚠️ Sem resposta do servidor online. Verifique sua internet.");
+        } else {
+          setMpStatus("⚠️ Não foi possível entrar. Tente novamente.");
+        }
+      });
     }
 
     const _ghostSmooth = new Map();
@@ -5772,7 +6926,6 @@
           if (typeof window.safeStartGame === "function") window.safeStartGame();
         };
         startBtnEl.addEventListener("click", triggerStart, true);
-        startBtnEl.addEventListener("touchend", triggerStart, { passive: true, capture: true });
       }
 
       // Feedback amigável se tela cheia não for suportada
@@ -5937,8 +7090,7 @@
       // 4) Botões do Hub Inicial
       const hubAccountBtn = document.getElementById("hubAccountBtn");
       const hubRankBtn = document.getElementById("hubRankBtn");
-      const hubExitBtn = document.getElementById("hubExitBtn");
-      const rankBtnHeader = document.getElementById("rankBtn");
+            const rankBtnHeader = document.getElementById("rankBtn");
       const openProfileBtnHeader = document.getElementById("openProfileBtn");
 
       if (hubAccountBtn) hubAccountBtn.addEventListener("click", () => {
@@ -6010,7 +7162,7 @@
         if (exitConfirmOverlay) exitConfirmOverlay.classList.remove("hidden");
         window.galguinhoSpeak("Vai mesmo sair?");
       }
-      [hubExitBtn, document.getElementById("pauseExitBtn"), document.getElementById("goExitBtn"), document.getElementById("menuExitBtn")].forEach((b) => {
+      [document.getElementById("pauseExitBtn"), document.getElementById("goExitBtn"), document.getElementById("menuExitBtn")].forEach((b) => {
         if (b) b.addEventListener("click", openExitConfirm);
       });
       if (cancelExitBtn) cancelExitBtn.addEventListener("click", () => {
@@ -6128,7 +7280,7 @@
         try { localStorage.setItem(SAVE_KEY, JSON.stringify(payload)); } catch (e) {}
         refreshContinueBtn();
         if (!silent && typeof showToast === "function") {
-          showToast(`💾 Fase ${payload.phase} salva! (${payload.score} pts)`);
+          showToast(`💾 Fase ${payload.phase} salva! (${payload.score} pts · ${payload.lives} ❤️)`);
         }
         return true;
       }
@@ -6148,12 +7300,22 @@
           const el = document.getElementById(id);
           if (el) el.classList.add("hidden");
         });
+        if (typeof stopMusic === "function") stopMusic();
         const startOv = document.getElementById("startOverlay");
-        if (startOv) { startOv.classList.remove("hidden"); startOv.style.display = "flex"; }
+        if (startOv) { startOv.style.display = ""; startOv.classList.remove("hidden"); }
         refreshContinueBtn();
         if (!ok && typeof showToast === "function") showToast("🏠 Voltou ao início.");
       }
+      window.saveCurrentRunProgress = saveCurrentRunProgress;
+      window.saveAndExitToStart = saveAndExitToStart;
       const saveAndExitBtn = document.getElementById("saveAndExitBtn");
+      const saveAndConfirmExitBtn = document.getElementById("saveAndConfirmExitBtn");
+      if (saveAndConfirmExitBtn) saveAndConfirmExitBtn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        const exitOv = document.getElementById("exitConfirmOverlay");
+        if (exitOv) exitOv.classList.add("hidden");
+        saveAndExitToStart();
+      });
       const saveExitHudBtn = document.getElementById("saveExitHudBtn");
       if (saveAndExitBtn) saveAndExitBtn.addEventListener("click", (e) => { e.stopPropagation(); saveAndExitToStart(); });
       if (saveExitHudBtn) saveExitHudBtn.addEventListener("click", (e) => { e.stopPropagation(); saveAndExitToStart(); });
@@ -6181,6 +7343,8 @@
           e.stopPropagation();
           const sr = getSavedRun();
           if (!sr) return;
+          const startOv = document.getElementById("startOverlay");
+          if (startOv) { startOv.classList.add("hidden"); startOv.style.display = ""; }
           if (typeof lastCheckpoint !== "undefined") {
             lastCheckpoint = {
               score: sr.score || 0,
@@ -6193,6 +7357,9 @@
           }
           if (typeof continueFromCheckpoint === "function") {
             continueFromCheckpoint();
+            if (typeof checkpointsInScene !== "undefined" && typeof sr.checkpointsInScene === "number") {
+              checkpointsInScene = sr.checkpointsInScene;
+            }
             if (typeof lives !== "undefined" && sr.lives > 0) {
               lives = sr.lives;
               if (typeof updateLivesBadge === "function") updateLivesBadge();
@@ -6201,6 +7368,8 @@
               coins = sr.coins;
               if (typeof updateCoinsBadge === "function") updateCoinsBadge();
             }
+            if (typeof updatePhaseBadge === "function") updatePhaseBadge();
+            if (typeof scoreValue !== "undefined" && scoreValue) scoreValue.textContent = sr.score || 0;
           }
         });
       }
@@ -6211,16 +7380,7 @@
       const closeTutorialBtnEl = document.getElementById("closeTutorialBtn");
       let waitingFirstStartAfterTutorial = false;
 
-      if (startBtnEl && tutorialOverlayEl) {
-        startBtnEl.addEventListener("click", (ev) => {
-          if (!localStorage.getItem("cesari_tutorial_seen")) {
-            ev.stopImmediatePropagation();
-            ev.preventDefault();
-            waitingFirstStartAfterTutorial = true;
-            tutorialOverlayEl.classList.remove("hidden");
-          }
-        }, true);
-      }
+      // v50: Botão JOGAR sempre inicia o jogo direto (Ajuda abre pelo botão ❓ Ajuda)
       if (closeTutorialBtnEl) {
         closeTutorialBtnEl.addEventListener("click", () => {
           if (waitingFirstStartAfterTutorial) {
@@ -6308,6 +7468,651 @@
           }
         }
       }, 300);
+    })();
+  </script>
+
+
+  <script>
+    // === v52: Popup de Mudança de Fase (pausa real + contagem 3-2-1 só após clicar em Continuar) ===
+    (function() {
+      const overlay = document.getElementById("phaseUpOverlay");
+      const titleEl = document.getElementById("phaseUpTitle");
+      const pillEl = document.getElementById("phaseUpPill");
+      const dotsEl = document.getElementById("phaseUpDots");
+      const subEl = document.getElementById("phaseUpSub");
+      const contBtn = document.getElementById("phaseUpContinueBtn");
+      let readyToContinue = false;
+      let unlockTimer = null;
+
+      window.showPhaseUpPopup = function(prevDisplayPhase, newPhaseAbs) {
+        if (!overlay) return;
+        // Garante que nenhuma contagem regressiva fique rodando atrás do popup
+        if (typeof isCountingDown !== "undefined") isCountingDown = false;
+        if (typeof countdownTimer !== "undefined" && countdownTimer) { clearInterval(countdownTimer); countdownTimer = null; }
+        if (typeof countdownFailsafe !== "undefined" && countdownFailsafe) { clearTimeout(countdownFailsafe); countdownFailsafe = null; }
+        const cdOv = document.getElementById("countdownOverlay");
+        if (cdOv) cdOv.classList.add("hidden");
+        try { if (typeof stopMusic === "function") stopMusic(); } catch (e) {}
+
+        const total = (typeof SCENE_LIST !== "undefined" && SCENE_LIST.length) ? SCENE_LIST.length : 6;
+        const dPhase = ((Math.max(1, newPhaseAbs) - 1) % total) + 1;
+        const lap = Math.floor((Math.max(1, newPhaseAbs) - 1) / total) + 1;
+        const scene = typeof getCurrentScene === "function" ? getCurrentScene() : { name: "Nova Fase" };
+        const obs = typeof getCurrentObstacleType === "function" ? getCurrentObstacleType().label : "";
+        const weather = typeof getCurrentWeather === "function" ? getCurrentWeather().label : "";
+        const nextCpTarget = typeof getPipesPerCheckpoint === "function" ? getPipesPerCheckpoint(newPhaseAbs) : 20;
+
+        if (titleEl) {
+          titleEl.textContent = dPhase === 1 && lap > 1
+            ? `🏆 Volta ${lap - 1} concluída!`
+            : `🎉 Fase ${prevDisplayPhase}/${total} concluída!`;
+        }
+        if (pillEl) pillEl.textContent = `Agora: Fase ${dPhase}/${total}${lap > 1 ? ` (Volta ${lap})` : ""}`;
+        if (subEl) subEl.textContent = `${scene.name} · ${obs} · ${weather} · ${nextCpTarget * 2} obstáculos (${nextCpTarget}/CP)`;
+        if (dotsEl) {
+          let htmlDots = "";
+          for (let i = 1; i <= total; i++) {
+            const cls = i < dPhase ? "phase-dot done" : (i === dPhase ? "phase-dot current" : "phase-dot");
+            htmlDots += `<span class="${cls}">${i < dPhase ? "✓" : i}</span>`;
+          }
+          dotsEl.innerHTML = htmlDots;
+        }
+        if (typeof isPaused !== "undefined") isPaused = true;
+        if (typeof bird !== "undefined") bird.velocity = 0;
+
+        // Trava curta (650ms) para evitar toque acidental enquanto voava
+        readyToContinue = false;
+        if (unlockTimer) clearTimeout(unlockTimer);
+        if (contBtn) {
+          contBtn.disabled = true;
+          contBtn.style.opacity = "0.65";
+        }
+        overlay.classList.remove("hidden");
+        unlockTimer = setTimeout(() => {
+          readyToContinue = true;
+          if (contBtn) {
+            contBtn.disabled = false;
+            contBtn.style.opacity = "1";
+          }
+        }, 650);
+      };
+
+      function continueAfterPhaseUp(e) {
+        if (e) e.stopPropagation();
+        if (!overlay || overlay.classList.contains("hidden") || !readyToContinue) return;
+        readyToContinue = false;
+        overlay.classList.add("hidden");
+        if (typeof blinkTimer !== "undefined") blinkTimer = Math.max(blinkTimer, 45);
+        // Só inicia a contagem regressiva 3-2-1 DEPOIS que o popup fecha!
+        if (typeof startCountdown === "function") {
+          startCountdown(() => {
+            if (typeof isPaused !== "undefined") isPaused = false;
+            if (typeof gameState !== "undefined") gameState = "playing";
+            if (typeof bird !== "undefined" && typeof JUMP_FORCE !== "undefined") bird.velocity = JUMP_FORCE * 0.55;
+          });
+        } else {
+          if (typeof isPaused !== "undefined") isPaused = false;
+        }
+      }
+
+      if (contBtn) contBtn.addEventListener("click", continueAfterPhaseUp);
+      // Bloqueia Espaço durante o popup para não pular a tela sem clicar em Continuar
+      window.addEventListener("keydown", (e) => {
+        if (overlay && !overlay.classList.contains("hidden")) {
+          if (e.code === "Space") {
+            e.preventDefault();
+            e.stopPropagation();
+          } else if (e.code === "Enter" && readyToContinue) {
+            e.preventDefault();
+            continueAfterPhaseUp(e);
+          }
+        }
+      }, true);
+    })();
+  </script>
+
+
+  <script>
+    // === v54: Lógica de Chamada e Desafio do Chefão da Fase 1 (Urbino) ===
+    function playBossAlertSound() {
+      try {
+        if (typeof muted !== "undefined" && muted) return;
+        const ac = new (window.AudioContext || window.webkitAudioContext)();
+        const notes = [220, 207.65, 196, 293.66];
+        notes.forEach((f, idx) => {
+          const osc = ac.createOscillator();
+          const g = ac.createGain();
+          osc.type = "sawtooth";
+          const t = ac.currentTime + idx * 0.14;
+          osc.frequency.setValueAtTime(f, t);
+          g.gain.setValueAtTime(0.08, t);
+          g.gain.exponentialRampToValueAtTime(0.001, t + 0.18);
+          osc.connect(g); g.connect(ac.destination);
+          osc.start(t); osc.stop(t + 0.2);
+        });
+      } catch (e) {}
+    }
+
+    function startBoss1Challenge() {
+      if (!boss1Intro || boss1BannerLockSec > 0) return;
+      boss1Intro = false;
+      if (boss1IntroTimeout) { clearTimeout(boss1IntroTimeout); boss1IntroTimeout = null; }
+      if (boss1BannerInterval) { clearInterval(boss1BannerInterval); boss1BannerInterval = null; }
+      boss1BannerLockSec = 0;
+      const banner = document.getElementById("bossIntroBanner");
+      if (banner) banner.classList.add("hidden");
+      pipes = []; betweenItems = [];
+      boss1Obstacles = [];
+      boss1GroundPipes = [];
+      boss1Projectiles = [];
+      boss1Shockwave = null;
+      boss1ShotTimer = 115;
+      boss1WindTimer = 230;
+      boss1TauntText = "QUERO VER!";
+      boss1TauntTimer = 95;
+      boss1Active = true;
+      boss1WavesSpawned = 0;
+      boss1WavesCleared = 0;
+      boss1SpawnTimer = 72;
+      boss1Hp = BOSS1_MAX_HP;
+      boss1HitFlash = 0;
+      boss1PosX = Math.max(width - 92, width * 0.78);
+      boss1PosY = (height - groundHeight) * 0.46;
+      boss1GroundPipes = [];
+      boss1GroundTimer = 170;
+      boss1PowerOrbs = [];
+      boss1PowerTimer = 75;
+      boss1ChargeState = "patrol";
+      boss1ChargeTimer = 220;
+      playerBossShots = [];
+      if (bossPowerCharges < 1) bossPowerCharges = 1;
+      if (typeof updateBossHudPill === "function") updateBossHudPill();
+      if (typeof updateBossAmmoUI === "function") updateBossAmmoUI();
+      if (typeof bird !== "undefined") {
+        bird.velocity = JUMP_FORCE * 0.45;
+      }
+      if (typeof showToast === "function") showToast(`🔥 Fique parado ATIRANDO (🔥) ou vá e PULE na cabeça do ${BOSS_URBINO_CONFIG.name}!`);
+    }
+
+    function triggerBoss1Intro() {
+      // v65: Banner travado por 4 segundos para evitar clique acidental + botão manual para iniciar!
+      boss1Triggered = true;
+      boss1Intro = true;
+      pipes = []; betweenItems = [];
+      boss1BannerLockSec = 4;
+      const banner = document.getElementById("bossIntroBanner");
+      const btn = document.getElementById("bossStartNowBtn");
+      if (banner) {
+        banner.classList.remove("hidden");
+        if (typeof playBossAlertSound === "function") playBossAlertSound();
+      }
+      if (btn) {
+        btn.disabled = true;
+        btn.classList.add("btn-locked");
+        btn.style.opacity = "0.6";
+        btn.style.pointerEvents = "none";
+        btn.textContent = `⏳ Aguarde ${boss1BannerLockSec}s...`;
+      }
+      if (boss1IntroTimeout) { clearTimeout(boss1IntroTimeout); boss1IntroTimeout = null; }
+      if (boss1BannerInterval) { clearInterval(boss1BannerInterval); boss1BannerInterval = null; }
+      boss1BannerInterval = setInterval(() => {
+        boss1BannerLockSec -= 1;
+        if (boss1BannerLockSec <= 0) {
+          boss1BannerLockSec = 0;
+          clearInterval(boss1BannerInterval);
+          boss1BannerInterval = null;
+          if (btn) {
+            btn.disabled = false;
+            btn.classList.remove("btn-locked");
+            btn.style.opacity = "1";
+            btn.style.pointerEvents = "auto";
+            btn.textContent = "⚡ Iniciar Desafio!";
+          }
+        } else if (btn) {
+          btn.textContent = `⏳ Aguarde ${boss1BannerLockSec}s...`;
+        }
+      }, 1000);
+    }
+
+    function defeatBoss1() {
+      boss1Active = false;
+      boss1Defeated = true;
+      boss1Obstacles = [];
+      boss1GroundPipes = [];
+      boss1PowerOrbs = [];
+      boss1Projectiles = [];
+      boss1Shockwave = null;
+      boss1TauntTimer = 0;
+      playerBossShots = [];
+      const pill = document.getElementById("bossHudPill");
+      if (pill) pill.classList.add("hidden");
+      const fBtn = document.getElementById("fireBossPowerBtn");
+      if (fBtn) fBtn.classList.add("hidden");
+      const mPad = document.getElementById("bossMarioPad");
+      if (mPad) mPad.classList.add("hidden");
+      boss1MoveLeft = false; boss1MoveRight = false;
+      score += 25;
+      if (typeof scoreValue !== "undefined" && scoreValue) scoreValue.textContent = score;
+      lives = Math.min(MAX_LIVES, lives + 1);
+      if (typeof updateLivesBadge === "function") updateLivesBadge();
+      if (window.v15SoundExtraLife) window.v15SoundExtraLife();
+      if (typeof spawnParticles === "function") spawnParticles(width - 90, (height - groundHeight) * 0.45, "#facc15", 32);
+      // v69: Avança oficialmente para a Fase 2, salva check-point e abre popup de parabéns!
+      if (phase < 2) {
+        phase = 2;
+        sceneIndex = (sceneIndex + 1) % SCENE_LIST.length;
+        weatherIndex = (weatherIndex + 1) % WEATHERS.length;
+        cpPipesCleared = 0;
+        checkpointsTotal = Math.max(checkpointsTotal, 1);
+      }
+      lastCheckpoint = {
+        score: score,
+        pipesCleared: pipesCleared,
+        phase: phase,
+        sceneIdx: sceneIndex,
+        weatherIdx: weatherIndex,
+        cpNum: checkpointsTotal
+      };
+      if (typeof updatePhaseBadge === "function") updatePhaseBadge();
+      if (typeof spawnParticles === "function") spawnParticles(width * 0.5, (height - groundHeight) * 0.45, "#facc15", 28);
+      popups.push({ x: width * 0.5, y: (height - groundHeight) * 0.4, text: `🏆 ${BOSS_URBINO_CONFIG.name} SUPERADO! +25`, life: 85 });
+      const vOverlay = document.getElementById("bossVictoryOverlay");
+      if (vOverlay) {
+        isPaused = true;
+        vOverlay.classList.remove("hidden");
+        const vBtn = document.getElementById("bossVictoryContinueBtn");
+        if (vBtn && !vBtn.dataset.bound) {
+          vBtn.dataset.bound = "1";
+          vBtn.addEventListener("click", (e) => {
+            e.stopPropagation();
+            vOverlay.classList.add("hidden");
+            isPaused = false;
+            blinkTimer = 70;
+            pipes = [];
+            betweenItems = [];
+            if (typeof bird !== "undefined") {
+              bird.y = Math.round((height - groundHeight) * 0.45);
+              bird.velocity = JUMP_FORCE * 0.5;
+            }
+            if (typeof startMusic === "function") startMusic();
+            if (typeof showToast === "function") showToast("🚀 Fase 2 iniciada! Boa sorte!");
+          });
+        }
+      } else if (typeof showToast === "function") {
+        showToast(`🎉 Parabéns! Você foi para a Fase 2!`);
+      }
+    }
+
+    function drawBoss1Scene() {
+      if (!boss1Active || typeof ctx === "undefined") return;
+      const playH = height - groundHeight;
+      // v63: Desenha orbes de PODER coletáveis na arena
+      for (const orb of boss1PowerOrbs) {
+        ctx.save();
+        ctx.translate(orb.x, orb.y);
+        ctx.fillStyle = "rgba(250, 204, 21, 0.35)";
+        ctx.beginPath(); ctx.arc(0, 0, 24 + Math.sin(orb.phase * 1.4) * 3, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = "#f97316";
+        ctx.strokeStyle = "#fef08a";
+        ctx.lineWidth = 2.6;
+        ctx.beginPath(); ctx.arc(0, 0, 16, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        ctx.font = "16px sans-serif";
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        ctx.fillText("💥", 0, 1);
+        ctx.restore();
+      }
+
+      // Desenha barreiras do chefão
+      for (const bo of boss1Obstacles) {
+        const bottomY = bo.topH + bo.gap;
+        const bottomH = playH - bottomY;
+        const drawGate = (x, y, w, h, isTop) => {
+          if (h <= 0) return;
+          const g = ctx.createLinearGradient(x, 0, x + w, 0);
+          g.addColorStop(0, "#7f1d1d");
+          g.addColorStop(0.5, "#ef4444");
+          g.addColorStop(1, "#450a0a");
+          ctx.fillStyle = g;
+          ctx.fillRect(x, y, w, h);
+          ctx.strokeStyle = "#facc15";
+          ctx.lineWidth = 2.5;
+          ctx.strokeRect(x, y, w, h);
+          const capY = isTop ? y + h - 18 : y;
+          ctx.fillStyle = "#facc15";
+          ctx.fillRect(x - 4, capY, w + 8, 18);
+          ctx.fillStyle = "#0f172a";
+          ctx.font = "900 10px sans-serif";
+          ctx.textAlign = "center";
+          ctx.fillText("ALTO!", x + w / 2, capY + 13);
+        };
+        drawGate(bo.x, 0, bo.w, bo.topH, true);
+        drawGate(bo.x, bottomY, bo.w, bottomH, false);
+      }
+
+      // v62: Desenha tubulações que surgem do chão (+ aviso ▲ pulsante antes de subir)
+      for (const gp of boss1GroundPipes) {
+        if (gp.state === "warn") {
+          const pulse = 0.55 + Math.sin(frameCount * 0.35) * 0.4;
+          ctx.save();
+          ctx.fillStyle = `rgba(239, 68, 68, ${(pulse * 0.35).toFixed(2)})`;
+          ctx.fillRect(gp.x, 0, gp.w, playH);
+          ctx.fillStyle = `rgba(250, 204, 21, ${pulse.toFixed(2)})`;
+          ctx.fillRect(gp.x - 4, playH - 12, gp.w + 8, 12);
+          ctx.font = "900 22px sans-serif";
+          ctx.textAlign = "center";
+          ctx.textBaseline = "bottom";
+          ctx.fillText("⚠️", gp.x + gp.w / 2, playH - 16);
+          ctx.restore();
+          continue;
+        }
+        if (gp.h <= 0) continue;
+        const topY = playH - gp.h;
+        const g = ctx.createLinearGradient(gp.x, 0, gp.x + gp.w, 0);
+        g.addColorStop(0, "#1e3a8a");
+        g.addColorStop(0.35, "#3b82f6");
+        g.addColorStop(0.75, "#1d4ed8");
+        g.addColorStop(1, "#0f172a");
+        ctx.save();
+        ctx.fillStyle = g;
+        ctx.strokeStyle = "#0b2447";
+        ctx.lineWidth = 2.4;
+        ctx.fillRect(gp.x, topY, gp.w, gp.h);
+        ctx.strokeRect(gp.x, topY, gp.w, gp.h);
+        // Tampa zebrada amarelo/preto
+        ctx.fillStyle = "#facc15";
+        ctx.fillRect(gp.x - 5, topY, gp.w + 10, 18);
+        ctx.strokeRect(gp.x - 5, topY, gp.w + 10, 18);
+        ctx.fillStyle = "#0f172a";
+        ctx.font = "900 10px sans-serif";
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        ctx.fillText("▲ DUTO", gp.x + gp.w / 2, topY + 9);
+        ctx.restore();
+      }
+
+      // Desenha onda de choque "ORDEM DE PARADA!"
+      if (boss1Shockwave) {
+        const alpha = Math.max(0, 1 - boss1Shockwave.r / boss1Shockwave.maxR);
+        ctx.save();
+        ctx.strokeStyle = `rgba(250, 204, 21, ${alpha.toFixed(2)})`;
+        ctx.lineWidth = 6;
+        ctx.beginPath();
+        ctx.arc(boss1Shockwave.x, boss1Shockwave.y, boss1Shockwave.r, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.restore();
+      }
+      // Desenha projéteis/carimbos giratórios "NEGADO!"
+      for (const pr of boss1Projectiles) {
+        ctx.save();
+        ctx.translate(pr.x, pr.y);
+        ctx.rotate(pr.rot);
+        ctx.fillStyle = "#b91c1c";
+        ctx.strokeStyle = "#facc15";
+        ctx.lineWidth = 2.6;
+        ctx.beginPath(); ctx.arc(0, 0, pr.r, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = "#fef08a";
+        ctx.font = "900 14px sans-serif";
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        ctx.fillText("✋", 0, 1);
+        ctx.restore();
+      }
+
+      // Desenha Urbino BEM MAIOR flutuando no lado direito da tela durante o desafio
+      // Desenha disparos de energia do Galguinho contra o chefão
+      for (const sh of playerBossShots) {
+        ctx.save();
+        ctx.fillStyle = "rgba(249, 115, 22, 0.38)";
+        ctx.beginPath(); ctx.arc(sh.x, sh.y, 18, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = "#facc15"; ctx.strokeStyle = "#9a3412"; ctx.lineWidth = 2.4;
+        ctx.beginPath(); ctx.arc(sh.x, sh.y, 11, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        ctx.font = "13px sans-serif"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+        ctx.fillText("💥", sh.x, sh.y + 1);
+        ctx.restore();
+      }
+      const bx = boss1PosX || (width - 96);
+      const by = boss1PosY || (playH * 0.46);
+      ctx.save();
+      ctx.translate(bx, by);
+      // Halo flamejante pulsante dourado/vermelho
+      ctx.fillStyle = "rgba(239, 68, 68, 0.30)";
+      ctx.beginPath(); ctx.arc(0, 0, 68 + Math.sin(frameCount * 0.22) * 6, 0, Math.PI * 2); ctx.fill();
+      ctx.strokeStyle = "#facc15";
+      ctx.lineWidth = 4.5;
+      ctx.fillStyle = boss1HitFlash > 0 ? "#ef4444" : "#1e3a8a";
+      ctx.beginPath(); ctx.arc(0, 0, 54, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+
+      if (BOSS_URBINO_CONFIG.caricatureSrc && boss1Img.complete && boss1Img.naturalWidth > 0) {
+        ctx.save();
+        ctx.beginPath(); ctx.arc(0, 0, 50, 0, Math.PI * 2); ctx.clip();
+        ctx.drawImage(boss1Img, -52, -52, 104, 104);
+        ctx.restore();
+      } else {
+        ctx.fillStyle = "#facc15";
+        ctx.font = "900 44px sans-serif";
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        ctx.fillText("U", 0, 2);
+      }
+      // Etiqueta de nome abaixo do chefão
+      ctx.fillStyle = "rgba(15, 23, 42, 0.92)";
+      ctx.strokeStyle = "#facc15";
+      ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.roundRect(-48, 56, 96, 20, 10); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = "#fef08a";
+      ctx.font = "900 11px sans-serif";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText(BOSS_URBINO_CONFIG.name, 0, 66);
+
+      // Balão de provocação ao vivo quando ataca
+      // v66: Barrinha de vida acima da cabeça do Chefão Urbino
+      const hpRatio = Math.max(0, Math.min(1, boss1Hp / BOSS1_MAX_HP));
+      const hpBarW = 112;
+      const hpBarH = 15;
+      const hpBarX = -hpBarW / 2;
+      const hpBarY = -80;
+      const hpColor = hpRatio > 0.6 ? "#22c55e" : (hpRatio > 0.3 ? "#facc15" : "#ef4444");
+      ctx.save();
+      ctx.fillStyle = "rgba(15, 23, 42, 0.94)";
+      ctx.strokeStyle = "#facc15";
+      ctx.lineWidth = 2.2;
+      ctx.beginPath(); ctx.roundRect(hpBarX - 2, hpBarY - 2, hpBarW + 4, hpBarH + 4, 9); ctx.fill(); ctx.stroke();
+      if (hpRatio > 0) {
+        ctx.fillStyle = hpColor;
+        ctx.beginPath(); ctx.roundRect(hpBarX, hpBarY, Math.max(8, hpBarW * hpRatio), hpBarH, 7); ctx.fill();
+      }
+      ctx.fillStyle = "#ffffff";
+      ctx.strokeStyle = "rgba(15, 23, 42, 0.85)";
+      ctx.lineWidth = 2.6;
+      ctx.font = "900 10px sans-serif";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      const hpText = `HP ${Math.max(0, boss1Hp)}/${BOSS1_MAX_HP}`;
+      ctx.strokeText(hpText, 0, hpBarY + hpBarH / 2 + 0.5);
+      ctx.fillText(hpText, 0, hpBarY + hpBarH / 2 + 0.5);
+      ctx.restore();
+
+      // Indicador lúdico de que dá para pular em cima do chefão
+      const hintPulse = Math.sin(frameCount * 0.14) * 4;
+      ctx.save();
+      ctx.font = "900 12px sans-serif";
+      ctx.textAlign = "center";
+      ctx.fillStyle = "#fef08a";
+      ctx.strokeStyle = "#0f172a";
+      ctx.lineWidth = 3;
+      ctx.strokeText("▼ PULE AQUI!", 0, -96 + hintPulse);
+      ctx.fillText("▼ PULE AQUI!", 0, -96 + hintPulse);
+      ctx.restore();
+
+      if (boss1TauntTimer > 0 && boss1TauntText) {
+        ctx.fillStyle = "#fef08a";
+        ctx.strokeStyle = "#991b1b";
+        ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.roundRect(-52, -124, 104, 24, 12); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = "#450a0a";
+        ctx.font = "900 11px sans-serif";
+        ctx.fillText(boss1TauntText, 0, -112);
+      }
+      ctx.restore();
+    }
+
+    function updateBossHudPill() {
+      const pill = document.getElementById("bossHudPill");
+      if (!pill) return;
+      if (!boss1Active) { pill.classList.add("hidden"); return; }
+      const hearts = "❤️".repeat(Math.max(0, boss1Hp));
+      pill.textContent = `👾 ${BOSS_URBINO_CONFIG.name} · ${hearts || "💥"} · 🔥 Atire ou ⬇️ Pule!`;
+      pill.classList.remove("hidden");
+    }
+
+    let _v68LastBossShot = 0;
+    function updateBossAmmoUI() {
+      const badge = document.getElementById("bossAmmoBadge");
+      if (badge) {
+        badge.classList.toggle("show", boss1Active);
+        badge.textContent = boss1Active ? "🔥 ∞" : "";
+      }
+      const btn = document.getElementById("fireBossPowerBtn");
+      if (btn) {
+        btn.classList.toggle("hidden", true);
+      }
+      const pad = document.getElementById("bossMarioPad");
+      if (pad) {
+        pad.classList.toggle("hidden", !boss1Active);
+      }
+    }
+
+    function fireBossPower() {
+      if (!boss1Active) return;
+      const now = Date.now();
+      if (now - _v68LastBossShot < 220) return;
+      _v68LastBossShot = now;
+      updateBossAmmoUI();
+      playerBossShots.push({ x: bird.x + 22, y: bird.y, vx: 10.5 });
+      if (typeof soundPowerUp === "function") soundPowerUp();
+      if (typeof spawnParticles === "function") spawnParticles(bird.x + 22, bird.y, "#facc15", 8);
+      if (typeof vibrate === "function") vibrate([20]);
+    }
+
+    function damageBoss1(label, color) {
+      if (!boss1Active) return;
+      boss1Hp -= 1;
+      boss1HitFlash = 18;
+      boss1TauntText = boss1Hp > 0 ? "AI! PARA!" : "DERROTADO!";
+      boss1TauntTimer = 70;
+      const bx = boss1PosX || (width - 96);
+      const by = boss1PosY || (height - groundHeight) * 0.46;
+      if (typeof spawnParticles === "function") spawnParticles(bx, by, color || "#facc15", 22);
+      if (typeof soundBonus === "function") soundBonus();
+      if (typeof vibrate === "function") vibrate([45, 25, 45]);
+      popups.push({ x: bx, y: by - 48, text: `${label} -1 HP`, life: 56 });
+      updateBossHudPill();
+      if (boss1Hp <= 0) {
+        defeatBoss1();
+      }
+    }
+
+    (function() {
+      const btn = document.getElementById("bossStartNowBtn");
+      if (btn) btn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        startBoss1Challenge();
+      });
+      const fireBtn = document.getElementById("fireBossPowerBtn");
+      if (fireBtn) {
+        fireBtn.addEventListener("pointerdown", (e) => {
+          e.stopPropagation();
+          e.preventDefault();
+          fireBossPower();
+        });
+      }
+      window.addEventListener("keydown", (e) => {
+        if (!boss1Active) return;
+        if (e.key === "f" || e.key === "F" || e.key === "e" || e.key === "E") fireBossPower();
+        if (e.key === "ArrowLeft" || e.key === "a" || e.key === "A") boss1MoveLeft = true;
+        if (e.key === "ArrowRight" || e.key === "d" || e.key === "D") boss1MoveRight = true;
+      });
+      window.addEventListener("keyup", (e) => {
+        if (e.key === "ArrowLeft" || e.key === "a" || e.key === "A") boss1MoveLeft = false;
+        if (e.key === "ArrowRight" || e.key === "d" || e.key === "D") boss1MoveRight = false;
+      });
+      canvas.addEventListener("pointerdown", (e) => {
+        if (!boss1Active || typeof canvas === "undefined") return;
+        const rect = canvas.getBoundingClientRect();
+        const tx = e.clientX - rect.left;
+        boss1TargetX = Math.max(28, Math.min(width - 28, tx));
+      });
+      const bannerEl = document.getElementById("bossIntroBanner");
+      if (bannerEl) {
+        bannerEl.addEventListener("pointerdown", (e) => {
+          if (boss1BannerLockSec > 0) {
+            e.stopPropagation();
+            e.preventDefault();
+          }
+        }, true);
+      }
+    })();
+  </script>
+
+
+  <script>
+    // === v68: Botão Salvar Visível no Topo + Controles Mario no Chefão Urbino ===
+    (function() {
+      const qsBtn = document.getElementById("quickSaveHeaderBtn");
+      if (qsBtn) {
+        qsBtn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          e.preventDefault();
+          if (typeof window.saveCurrentRunProgress === "function") {
+            const ok = window.saveCurrentRunProgress(false);
+            if (ok) {
+              const old = qsBtn.textContent;
+              qsBtn.textContent = "✅";
+              setTimeout(() => { qsBtn.textContent = old; }, 1100);
+            } else if (typeof showToast === "function") {
+              showToast("▶️ Comece a jogar para salvar onde parou!");
+            }
+          }
+        });
+      }
+
+      // Controles Mario na tela durante a luta contra o Chefão Urbino
+      const bindHold = (id, setter) => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        const on = (e) => { e.stopPropagation(); e.preventDefault(); setter(true); };
+        const off = (e) => { e.stopPropagation(); e.preventDefault(); setter(false); };
+        el.addEventListener("pointerdown", on);
+        el.addEventListener("pointerup", off);
+        el.addEventListener("pointercancel", off);
+        el.addEventListener("pointerleave", off);
+      };
+      bindHold("bossLeftBtn", (v) => { if (typeof boss1MoveLeft !== "undefined") boss1MoveLeft = v; });
+      bindHold("bossRightBtn", (v) => { if (typeof boss1MoveRight !== "undefined") boss1MoveRight = v; });
+
+      const jBtn = document.getElementById("bossJumpBtn");
+      if (jBtn) {
+        jBtn.addEventListener("pointerdown", (e) => {
+          e.stopPropagation(); e.preventDefault();
+          if (typeof flap === "function") flap();
+        });
+      }
+      const fPad = document.getElementById("bossFirePadBtn");
+      if (fPad) {
+        fPad.addEventListener("pointerdown", (e) => {
+          e.stopPropagation(); e.preventDefault();
+          if (typeof fireBossPower === "function") fireBossPower();
+        });
+      }
+      window.addEventListener("keydown", (e) => {
+        if (typeof boss1Active !== "undefined" && boss1Active) {
+          if (e.key === "x" || e.key === "X" || e.key === "z" || e.key === "Z") {
+            if (typeof fireBossPower === "function") fireBossPower();
+          }
+        }
+      });
     })();
   </script>
 

@@ -5570,6 +5570,81 @@
       text-transform: uppercase;
     }
 
+  
+    /* === v152: Recompensas compacta + nunca corta no topo + limpa === */
+    #careerOverlay {
+      align-items: center !important;
+      justify-content: center !important;
+      padding: 10px !important;
+      box-sizing: border-box !important;
+    }
+    #careerOverlay .v106-card {
+      max-height: 84vh !important;
+      width: 92vw !important;
+      max-width: 390px !important;
+      overflow: hidden !important;
+      display: flex !important;
+      flex-direction: column !important;
+      border-radius: 22px !important;
+      margin: auto !important;
+    }
+    #careerOverlay .v106-head {
+      flex-shrink: 0 !important;
+      padding: 12px 14px !important;
+    }
+    #careerOverlay .v106-rank-box {
+      flex-shrink: 0 !important;
+      padding: 8px 12px !important;
+      margin: 0 12px 8px !important;
+    }
+    #careerOverlay .v106-rank-sub {
+      font-size: 0.7rem !important;
+      margin-top: 3px !important;
+    }
+    #careerOverlay .v106-tabs {
+      flex-shrink: 0 !important;
+      margin: 0 12px 8px !important;
+    }
+    #careerOverlay .v106-body {
+      flex: 1 1 auto !important;
+      overflow-y: auto !important;
+      padding: 0 12px 10px !important;
+      gap: 7px !important;
+    }
+    #careerOverlay .v106-item {
+      padding: 9px 11px !important;
+      gap: 4px !important;
+    }
+    #careerOverlay .v106-item-desc {
+      display: -webkit-box !important;
+      -webkit-line-clamp: 1 !important;
+      -webkit-box-orient: vertical !important;
+      overflow: hidden !important;
+      font-size: 0.72rem !important;
+    }
+    #careerOverlay .v106-item-perk {
+      font-size: 0.7rem !important;
+      padding: 3px 7px !important;
+    }
+    /* Esconde missões já concluídas e resgatadas para deixar a tela mais limpa */
+    #careerOverlay .v106-item.claimed {
+      display: none !important;
+    }
+    #careerOverlay .v107-box {
+      padding: 7px 10px !important;
+      font-size: 0.72rem !important;
+    }
+    #careerOverlay .v106-foot {
+      flex-shrink: 0 !important;
+      padding: 10px 12px !important;
+    }
+    /* Nunca deixa selo de líder/ranking por cima dos modais de Game Over ou Ranking */
+    body.is-gameover #v137RankTarget,
+    #gameOverOverlay:not(.hidden) ~ #v137RankTarget,
+    #onlineRankOverlay:not(.hidden) ~ #v137RankTarget {
+      display: none !important;
+    }
+
   </style>
   <meta name="theme-color" content="#0e3a6e">
   <meta name="mobile-web-app-capable" content="yes">
@@ -8204,7 +8279,12 @@
       try { if (finalBest) finalBest.textContent = bestScore; } catch (e) {}
       try { if (finalPhaseLabel) finalPhaseLabel.textContent = `Fase ${phase} · ${pipesCleared} obstáculos ultrapassados`; } catch (e) {}
       try { if (newRecordTag) newRecordTag.classList.toggle("show", isNewRecord); } catch (e) {}
-      try { if (saveScoreRow) saveScoreRow.style.display = score > 0 ? "flex" : "none"; } catch (e) {}
+      try {
+        if (score > 0 && typeof window.saveCurrentScoreToRanking === "function") {
+          window.saveCurrentScoreToRanking();
+        }
+        if (saveScoreRow) saveScoreRow.style.display = "none";
+      } catch (e) {}
       try { if (goRankingList) renderRankingInto(goRankingList); } catch (e) { console.error("renderRankingInto error:", e); }
 
       try {
@@ -13637,12 +13717,9 @@
             syncNightChip();
           } catch (e) {}
 
-          // Pequena pausa (420ms) para impacto visual e abre Recompensas & Upgrades limpo e claro!
-          setTimeout(() => {
-            if (typeof gameState !== "undefined" && gameState === "gameover") {
-              safeOpenCareerFromGO();
-            }
-          }, 420);
+          // v152: NÃO abre Recompensas automaticamente ao perder — mantém na tela FIM DE JOGO!
+          if (careerOv) careerOv.classList.add("hidden");
+          if (goOverlay) goOverlay.classList.remove("hidden");
         };
       }
     })();
@@ -13651,7 +13728,7 @@
   <script>
     // === v114: Identificação da versão e proteção contra travamentos silenciosos ===
     (function() {
-      window.SUPER_GALGUINHO_VERSION = "v151";
+      window.SUPER_GALGUINHO_VERSION = "v152";
       window.addEventListener("unhandledrejection", function(e) {
         if (e && e.preventDefault) e.preventDefault();
       });
@@ -15579,6 +15656,145 @@
       document.addEventListener("DOMContentLoaded", ensureCloseButtons);
       setTimeout(ensureCloseButtons, 300);
       setInterval(ensureCloseButtons, 1500);
+    })();
+  </script>
+
+
+  <script>
+    // === v152: Ranking atualiza automaticamente (incluindo recorde) + nunca abre Recompensas ao perder ===
+    (function() {
+      function getPlayerDisplay() {
+        let name = "";
+        let avatar = "🐶";
+        let sector = "";
+        try {
+          const p = JSON.parse(localStorage.getItem("cesari_voo_profile") || "{}");
+          if (p.name) name = String(p.name).trim();
+          if (p.avatar) avatar = p.avatar;
+        } catch (e) {}
+        const nameEl = document.getElementById("profileNameInput") || document.getElementById("playerNameInput");
+        if (!name && nameEl && nameEl.value) name = nameEl.value.trim();
+        name = (name || localStorage.getItem("cesari_voo_name") || "Jogador").slice(0, 16);
+        try { sector = (localStorage.getItem("cesari_voo_unit") || "").trim(); } catch (e) {}
+        return {
+          rawName: name,
+          displayName: `${avatar} ${name.toUpperCase()}`,
+          sector
+        };
+      }
+
+      function upsertIntoLocalArray(storageKey, entry, maxItems) {
+        let arr = [];
+        try { arr = JSON.parse(localStorage.getItem(storageKey) || "[]"); } catch (e) { arr = []; }
+        if (!Array.isArray(arr)) arr = [];
+        const norm = (s) => String(s || "").replace(/\s+/g, " ").trim().toUpperCase();
+        const keyName = norm(entry.name);
+        const idx = arr.findIndex((x) => norm(x && x.name) === keyName);
+        if (idx >= 0) {
+          if (entry.score > (Number(arr[idx].score) || 0)) {
+            arr[idx] = { ...arr[idx], ...entry };
+          }
+        } else {
+          arr.push(entry);
+        }
+        arr = arr
+          .filter((x) => x && Number(x.score) > 0)
+          .sort((a, b) => (Number(b.score) || 0) - (Number(a.score) || 0) || (Number(b.phase) || 1) - (Number(a.phase) || 1))
+          .slice(0, maxItems);
+        try { localStorage.setItem(storageKey, JSON.stringify(arr)); } catch (e) {}
+        return arr;
+      }
+
+      window.v152SyncMyScoreNow = function(runScore, runPhase) {
+        const bestLocal = parseInt(localStorage.getItem("cesari_voo_best") || "0", 10) || 0;
+        const bestGlobal = Math.max(bestLocal, Number(runScore) || 0);
+        if (bestGlobal <= 0) return;
+
+        const { displayName, sector } = getPlayerDisplay();
+        const ph = Math.max(1, Number(runPhase) || (typeof phase !== "undefined" ? phase : 1));
+        const outfit = (typeof currentOutfit !== "undefined" ? currentOutfit : (localStorage.getItem("cesari_voo_outfit") || "cesari"));
+        const entry = {
+          name: displayName,
+          sector,
+          score: bestGlobal,
+          phase: ph,
+          outfit,
+          ts: Date.now()
+        };
+
+        upsertIntoLocalArray("cesari_voo_ranking", entry, 10);
+        upsertIntoLocalArray("cesari_voo_online_cache", entry, 30);
+
+        // Atualiza variável global em memória se existir
+        if (typeof ranking !== "undefined" && Array.isArray(ranking)) {
+          try {
+            ranking.splice(0, ranking.length, ...JSON.parse(localStorage.getItem("cesari_voo_ranking") || "[]"));
+          } catch (e) {}
+        }
+
+        // Envia para Firebase se estiver configurado e online
+        if (window.V128_RANKING && typeof window.V128_RANKING.upsertBestScore === "function") {
+          try {
+            window.V128_RANKING.upsertBestScore({
+              tag: displayName.replace(/[^A-Z0-9]/gi, "_").slice(0, 24),
+              name: displayName,
+              sector,
+              score: bestGlobal,
+              phase: ph,
+              outfit
+            });
+          } catch (e) {}
+        }
+
+        if (window.V128_RANKING && typeof window.V128_RANKING.renderRankingV128 === "function") {
+          try { window.V128_RANKING.renderRankingV128(); } catch (e) {}
+        }
+        const goList = document.getElementById("goRankingList");
+        if (goList && typeof renderRankingInto === "function") {
+          try { renderRankingInto(goList); } catch (e) {}
+        }
+      };
+
+      // Ao carregar o jogo, já sincroniza o recorde existente do aparelho para aparecer no Ranking!
+      setTimeout(() => window.v152SyncMyScoreNow(0, 1), 600);
+
+      // Ao abrir o Ranking, garante que o recorde atual está refletido imediatamente
+      const rankBtn = document.getElementById("rankBtn");
+      if (rankBtn) {
+        rankBtn.addEventListener("click", () => {
+          window.v152SyncMyScoreNow(typeof score !== "undefined" ? score : 0, typeof phase !== "undefined" ? phase : 1);
+        }, true);
+      }
+
+      // Garante que ao salvar recorde no Game Over, sincroniza ambos os caches na hora
+      if (typeof window.triggerGameOver === "function") {
+        const prevGO = window.triggerGameOver;
+        window.triggerGameOver = function() {
+          prevGO.apply(this, arguments);
+          setTimeout(() => {
+            window.v152SyncMyScoreNow(typeof score !== "undefined" ? score : 0, typeof phase !== "undefined" ? phase : 1);
+            // Garante que o selo flutuante de líder não fique em cima da tela FIM DE JOGO
+            const pill = document.getElementById("v137RankTarget");
+            if (pill) pill.style.display = "none";
+          }, 80);
+        };
+      }
+
+      // Mantém #v137RankTarget escondido fora da partida em andamento
+      setInterval(() => {
+        const pill = document.getElementById("v137RankTarget");
+        if (!pill) return;
+        const goOv = document.getElementById("gameOverOverlay");
+        const rOv = document.getElementById("onlineRankOverlay");
+        const cOv = document.getElementById("careerOverlay");
+        const modalOpen =
+          (goOv && !goOv.classList.contains("hidden")) ||
+          (rOv && !rOv.classList.contains("hidden")) ||
+          (cOv && !cOv.classList.contains("hidden"));
+        if (modalOpen || (typeof gameState !== "undefined" && gameState !== "playing")) {
+          pill.style.display = "none";
+        }
+      }, 250);
     })();
   </script>
 

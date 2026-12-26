@@ -5575,6 +5575,201 @@
       filter: none !important;
     }
 
+  
+    /* === v148: Ranking simplificado, clique para ver perfil e botão ✕ em todas as telas === */
+    #onlineRankOverlay .overlay-card {
+      position: relative !important;
+      width: 92vw !important;
+      max-width: 390px !important;
+      padding: 18px 16px 16px !important;
+      border-radius: 22px !important;
+      gap: 8px !important;
+    }
+    #onlineRankOverlay h2 {
+      font-size: 1.25rem !important;
+      margin: 0 !important;
+      padding: 0 34px !important;
+    }
+    /* Remove excesso de faixas informativas no Ranking */
+    #onlineRankOverlay #rankMetaNote,
+    #onlineRankOverlay #v128CloudBar,
+    #onlineRankOverlay #v137TitlesBox {
+      display: none !important;
+    }
+    #onlineRankOverlay .rank-tabs {
+      margin: 4px 0 2px !important;
+    }
+    #onlineRankOverlay .v128-filter-row {
+      display: flex !important;
+      gap: 6px !important;
+      margin: 2px 0 !important;
+    }
+    #onlineRankOverlay .v128-search {
+      flex: 1 !important;
+      height: 36px !important;
+      font-size: 0.85rem !important;
+    }
+    #onlineRankOverlay .v128-sector-btn {
+      height: 36px !important;
+      font-size: 0.78rem !important;
+      padding: 0 10px !important;
+      white-space: nowrap !important;
+    }
+    #onlineRankOverlay .ranking-list {
+      max-height: 290px !important;
+      gap: 6px !important;
+    }
+    .v148-rank-row {
+      display: flex !important;
+      align-items: center !important;
+      justify-content: space-between !important;
+      gap: 8px !important;
+      cursor: pointer !important;
+      padding: 9px 11px !important;
+      border-radius: 12px !important;
+      transition: transform 0.12s ease, background 0.12s ease !important;
+    }
+    .v148-rank-row:active {
+      transform: scale(0.98) !important;
+    }
+    .v148-rank-left {
+      display: flex !important;
+      align-items: center !important;
+      gap: 7px !important;
+      min-width: 0 !important;
+      overflow: hidden !important;
+    }
+    .v148-rank-pos {
+      min-width: 26px !important;
+      font-size: 0.88rem !important;
+      font-weight: 900 !important;
+      color: #b45309 !important;
+      text-align: center !important;
+    }
+    .v148-rank-name {
+      font-weight: 800 !important;
+      font-size: 0.9rem !important;
+      white-space: nowrap !important;
+      overflow: hidden !important;
+      text-overflow: ellipsis !important;
+    }
+    .v148-rank-sec {
+      font-size: 0.7rem !important;
+      opacity: 0.72 !important;
+      white-space: nowrap !important;
+    }
+    .v148-rank-pts {
+      font-size: 0.88rem !important;
+      font-weight: 900 !important;
+      white-space: nowrap !important;
+      flex-shrink: 0 !important;
+    }
+    .v148-rank-hint {
+      font-size: 0.72rem;
+      color: #64748b;
+      text-align: center;
+      margin: 0;
+    }
+
+    /* Botão ✕ padrão em TODAS as telas/modais */
+    .v148-close-x {
+      position: absolute !important;
+      top: 10px !important;
+      right: 10px !important;
+      width: 32px !important;
+      height: 32px !important;
+      border-radius: 999px !important;
+      border: none !important;
+      background: #e2e8f0 !important;
+      color: #1e293b !important;
+      font-size: 15px !important;
+      font-weight: 900 !important;
+      display: flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+      cursor: pointer !important;
+      z-index: 20 !important;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.16) !important;
+      padding: 0 !important;
+      line-height: 1 !important;
+    }
+    .v148-close-x:hover { background: #cbd5e1 !important; }
+    .v148-close-x:active { transform: scale(0.92) !important; }
+
+    /* Garante que títulos não encostem no botão ✕ */
+    .overlay-card h2,
+    .career-card h2,
+    .install-card h2 {
+      padding-left: 34px;
+      padding-right: 34px;
+    }
+
+    /* Mini-modal de perfil do jogador selecionado no ranking */
+    #v148PlayerCardOverlay .overlay-card {
+      position: relative !important;
+      width: 86vw !important;
+      max-width: 320px !important;
+      padding: 20px 18px 18px !important;
+      border-radius: 22px !important;
+      gap: 10px !important;
+      text-align: center !important;
+    }
+    .v148-pc-avatar {
+      width: 80px;
+      height: 80px;
+      margin: 0 auto;
+      border-radius: 999px;
+      background: #0f172a;
+      border: 3px solid #facc15;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.3rem;
+      color: #fde047;
+      overflow: hidden;
+    }
+    .v148-pc-avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .v148-pc-name {
+      font-size: 1.15rem;
+      font-weight: 900;
+      color: #0c4a6e;
+      margin: 0;
+    }
+    .v148-pc-sub {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #475569;
+      margin: 0;
+    }
+    .v148-pc-stats {
+      width: 100%;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      margin-top: 4px;
+    }
+    .v148-pc-stat {
+      background: #f1f5f9;
+      border: 1px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 8px 4px;
+    }
+    .v148-pc-stat strong {
+      display: block;
+      font-size: 1rem;
+      color: #0c4a6e;
+    }
+    .v148-pc-stat span {
+      font-size: 0.68rem;
+      font-weight: 700;
+      color: #64748b;
+      text-transform: uppercase;
+    }
+
   </style>
   <meta name="theme-color" content="#0e3a6e">
   <meta name="mobile-web-app-capable" content="yes">
@@ -6714,10 +6909,10 @@
       <!-- Modal de Ranking Online e Local (v14) -->
       <div class="overlay hidden" id="onlineRankOverlay" style="z-index: 29;">
         <div class="overlay-card" style="max-width:420px;">
-          <h2>🏆 Ranking · Modo Galpão</h2>
+          <h2>Ranking</h2>
           <div class="rank-tabs">
             <button class="rank-tab active" id="tabOnlineRank" type="button">Online</button>
-            <button class="rank-tab" id="tabLocalRank" type="button">Local (Offline)</button>
+            <button class="rank-tab" id="tabLocalRank" type="button">Local</button>
           </div>
           <div class="rank-meta-note" id="rankMetaNote">Carregando ranking...</div>
           <div class="v128-cloud-bar warn" id="v128CloudBar">
@@ -6733,8 +6928,8 @@
             </div>
           </div>
           <div class="v128-filter-row">
-            <input class="v128-search" id="v128RankSearch" type="search" placeholder="🔍 Buscar nome, tag ou setor..." autocomplete="off">
-            <button class="v128-sector-btn" id="v128SectorFilterBtn" type="button">🏢 Meu setor</button>
+            <input class="v128-search" id="v128RankSearch" type="search" placeholder="Buscar jogador..." autocomplete="off">
+            <button class="v128-sector-btn" id="v128SectorFilterBtn" type="button">Meu setor</button>
           </div>
           <div class="v128-mypos" id="v128MyPos" style="display:none;"></div>
           <div class="ranking-list" id="v14RankingList" style="max-height:240px;overflow-y:auto;"></div>
@@ -10998,7 +11193,7 @@
             v14RankingList.innerHTML = '<div class="ranking-item"><span>Sem recordes locais ainda</span><span>—</span></div>';
             return;
           }
-          v14RankingList.innerHTML = localList.map((e, i) => {
+          v14RankingList.innerHTML = [...localList].sort((a, b) => Number(b.score || 0) - Number(a.score || 0) || Number(b.phase || 1) - Number(a.phase || 1)).map((e, i) => {
             const medal = i === 0 ? "🥇 " : i === 1 ? "🥈 " : i === 2 ? "🥉 " : (i + 1) + "º ";
             return `<div class="ranking-item${i === 0 ? " top1" : ""}"><span>${medal}${esc(e.name)} (F${e.phase || 1})</span><span>${e.score} pts</span></div>`;
           }).join("");
@@ -13709,7 +13904,7 @@
   <script>
     // === v114: Identificação da versão e proteção contra travamentos silenciosos ===
     (function() {
-      window.SUPER_GALGUINHO_VERSION = "v147";
+      window.SUPER_GALGUINHO_VERSION = "v148";
       window.addEventListener("unhandledrejection", function(e) {
         if (e && e.preventDefault) e.preventDefault();
       });
@@ -14327,7 +14522,18 @@
           const sec = e.sector ? ` · ${esc(e.sector)}` : "";
           const cls = `ranking-item${i === 0 ? " top1" : ""}`;
           const style = isMe ? ' style="outline:1.5px solid #38bdf8;background:rgba(14,165,233,0.16);"' : "";
-          return `<div class="${cls}"${style}><span>${medal}${esc(e.name)} <small style="opacity:.75">(F${e.phase || 1}${sec})</small></span><span>${Number(e.score || 0)} pts</span></div>`;
+          const safeJson = esc(JSON.stringify({
+            pos: i + 1,
+            name: String(e.name || "Jogador"),
+            tag: String(e.tag || ""),
+            sector: String(e.sector || ""),
+            score: Number(e.score || 0),
+            phase: Number(e.phase || 1),
+            photo: String(e.photo || ""),
+            outfit: String(e.outfit || ""),
+            isMe: !!isMe
+          }));
+          return `<div class="${cls} v148-rank-row"${style} data-player="${safeJson}" role="button" tabindex="0" title="Ver perfil de ${esc(e.name)}"><span class="v148-rank-left"><strong class="v148-rank-pos">${i + 1}º</strong><span class="v148-rank-name">${esc(e.name)}</span>${e.sector ? `<small class="v148-rank-sec">${esc(e.sector)}</small>` : ""}</span><strong class="v148-rank-pts">${Number(e.score || 0)} pts</strong></div>`;
         }).join("");
       }
 
@@ -15500,6 +15706,147 @@
       sync();
       const mo = new MutationObserver(sync);
       mo.observe(ov, { attributes: true, attributeFilter: ["class"] });
+    })();
+  </script>
+
+
+      <div class="overlay hidden" id="v148PlayerCardOverlay" style="z-index: 60;">
+        <div class="overlay-card">
+          <button type="button" class="v148-close-x" id="v148ClosePlayerCard" aria-label="Fechar perfil">✕</button>
+          <div class="v148-pc-avatar" id="v148PcAvatar"></div>
+          <h3 class="v148-pc-name" id="v148PcName">Jogador</h3>
+          <p class="v148-pc-sub" id="v148PcSub">Setor</p>
+          <div class="v148-pc-stats">
+            <div class="v148-pc-stat"><strong id="v148PcPos">1º</strong><span>Posição</span></div>
+            <div class="v148-pc-stat"><strong id="v148PcScore">0</strong><span>Pontos</span></div>
+            <div class="v148-pc-stat"><strong id="v148PcPhase">F1</strong><span>Fase</span></div>
+          </div>
+          <button class="btn" type="button" id="v148PcCloseBtn" style="width:100%;height:42px;font-size:0.92rem;margin-top:4px;">Fechar</button>
+        </div>
+      </div>
+
+
+  <script>
+    // === v148: Ver perfil dos jogadores no ranking + botão ✕ em todas as telas ===
+    (function() {
+      const pcOverlay = document.getElementById("v148PlayerCardOverlay");
+      const pcAvatar = document.getElementById("v148PcAvatar");
+      const pcName = document.getElementById("v148PcName");
+      const pcSub = document.getElementById("v148PcSub");
+      const pcPos = document.getElementById("v148PcPos");
+      const pcScore = document.getElementById("v148PcScore");
+      const pcPhase = document.getElementById("v148PcPhase");
+      const pcCloseX = document.getElementById("v148ClosePlayerCard");
+      const pcCloseBtn = document.getElementById("v148PcCloseBtn");
+
+      function closePlayerCard() {
+        if (pcOverlay) pcOverlay.classList.add("hidden");
+      }
+      if (pcCloseX) pcCloseX.addEventListener("click", closePlayerCard);
+      if (pcCloseBtn) pcCloseBtn.addEventListener("click", closePlayerCard);
+      if (pcOverlay) pcOverlay.addEventListener("click", (e) => { if (e.target === pcOverlay) closePlayerCard(); });
+
+      function getSavedPhoto() {
+        return localStorage.getItem("cesari_voo_photo") || "";
+      }
+
+      function openPlayerCard(data) {
+        if (!pcOverlay || !data) return;
+        const photo = data.photo || (data.isMe ? getSavedPhoto() : "");
+        if (pcAvatar) {
+          if (photo && (photo.startsWith("data:image") || /^https?:\/\//.test(photo))) {
+            pcAvatar.innerHTML = `<img src="${photo}" alt="Foto">`;
+          } else {
+            pcAvatar.textContent = (String(data.name || "J").trim().charAt(0) || "J").toUpperCase();
+          }
+        }
+        if (pcName) pcName.textContent = data.name || "Jogador";
+        const parts = [];
+        if (data.sector) parts.push(data.sector);
+        if (data.tag && data.tag !== data.name) parts.push(`ID: ${data.tag}`);
+        if (data.outfit) parts.push(`Roupa: ${data.outfit}`);
+        if (pcSub) pcSub.textContent = parts.length ? parts.join(" · ") : "Jogador do Ranking";
+        if (pcPos) pcPos.textContent = `${data.pos || 1}º`;
+        if (pcScore) pcScore.textContent = String(Number(data.score || 0));
+        if (pcPhase) pcPhase.textContent = `F${Number(data.phase || 1)}`;
+        pcOverlay.classList.remove("hidden");
+      }
+
+      // Clique em qualquer linha do ranking para abrir o perfil
+      const rankList = document.getElementById("v14RankingList");
+      if (rankList) {
+        // Dica curta logo abaixo da lista
+        if (!document.getElementById("v148RankHint")) {
+          const hint = document.createElement("p");
+          hint.id = "v148RankHint";
+          hint.className = "v148-rank-hint";
+          hint.textContent = "Toque em um nome para ver o perfil";
+          rankList.insertAdjacentElement("afterend", hint);
+        }
+        rankList.addEventListener("click", (e) => {
+          const row = e.target.closest(".v148-rank-row");
+          if (!row) return;
+          const raw = row.getAttribute("data-player");
+          if (!raw) return;
+          try { openPlayerCard(JSON.parse(raw)); } catch (err) {}
+        });
+      }
+
+      // Injeta botão ✕ padronizado em TODAS as telas/modais do jogo que ainda não possuem
+      const MODAL_IDS = [
+        "onlineRankOverlay",
+        "rankingOverlay",
+        "mpOverlay",
+        "tutorialOverlay",
+        "careerOverlay",
+        "exitConfirmOverlay",
+        "installModal",
+        "v135OnlineModal",
+        "v136WelcomeModal",
+        "pauseOverlay",
+        "gameOverOverlay",
+        "bossVictoryOverlay",
+        "rotateOverlay"
+      ];
+
+      function closeModalById(id) {
+        const el = document.getElementById(id);
+        if (!el) return;
+        if (id === "pauseOverlay" && typeof togglePause === "function") {
+          try { togglePause(); return; } catch (e) {}
+        }
+        if (id === "careerOverlay" && typeof closeCareerModal === "function") {
+          try { closeCareerModal(); return; } catch (e) {}
+        }
+        el.classList.add("hidden");
+      }
+
+      function ensureCloseButtons() {
+        for (const id of MODAL_IDS) {
+          const ov = document.getElementById(id);
+          if (!ov) continue;
+          const card = ov.querySelector(".overlay-card, .career-card, .install-card, .v135-card, .v136-card") || ov.firstElementChild;
+          if (!card) continue;
+          if (card.querySelector(".v148-close-x, .v130-login-close")) continue;
+          if (getComputedStyle(card).position === "static") {
+            card.style.position = "relative";
+          }
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "v148-close-x";
+          btn.setAttribute("aria-label", "Fechar tela");
+          btn.textContent = "✕";
+          btn.addEventListener("click", (e) => {
+            e.stopPropagation();
+            closeModalById(id);
+          });
+          card.appendChild(btn);
+        }
+      }
+
+      document.addEventListener("DOMContentLoaded", ensureCloseButtons);
+      setTimeout(ensureCloseButtons, 300);
+      setInterval(ensureCloseButtons, 1500);
     })();
   </script>
 

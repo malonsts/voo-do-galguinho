@@ -1,0 +1,26 @@
+VOO DO GALGUINHO (v128) — ATIVAR RANKING ONLINE GLOBAL (GRATUITO)
+================================================================
+
+1) Acesse https://console.firebase.google.com/ e crie um projeto gratuito (plano Spark = R$ 0).
+2) No menu lateral, clique em: Build (Criação) > Realtime Database > Criar banco de dados.
+   - Escolha uma região (ex.: us-central1) e comece em modo bloqueado.
+3) Na aba "Regras" (Rules), cole o JSON abaixo e clique em "Publicar":
+
+{
+  "rules": {
+    "ranking_galpao": {
+      ".read": true,
+      ".indexOn": ["score"],
+      "$playerTag": {
+        ".write": "newData.hasChildren(['name','score','phase','ts']) && newData.child('score').isNumber() && newData.child('score').val() > 0 && newData.child('score').val() < 100000 && (!data.exists() || newData.child('score').val() > data.child('score').val())"
+      }
+    }
+  }
+}
+
+4) Copie a URL do banco (ex.: https://voo-do-galguinho-default-rtdb.firebaseio.com).
+5) Para TESTAR na hora: abra o jogo > clique no trofeu > icone engrenagem > cole a URL > "Salvar & Testar".
+6) Para TODOS os jogadores ja abrirem conectados automaticamente no GitHub Pages:
+   - Abra o arquivo index.html
+   - Procure por: const DEFAULT_FIREBASE_DB_URL = "";
+   - Cole sua URL dentro das aspas e suba os arquivos para o repositorio voodogalguinho.

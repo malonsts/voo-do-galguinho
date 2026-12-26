@@ -1,5 +1,5 @@
 // Mude o número abaixo (v1 -> v2 -> v3) toda vez que subir uma atualização!
-const APP_VERSION = "v70";
+const APP_VERSION = "v146";
 const CACHE_NAME = "voo-cesari-" + APP_VERSION;
 const FILES_TO_CACHE = [
   "./",
@@ -24,7 +24,7 @@ self.addEventListener("activate", (event) => {
   self.clients.claim();
 });
 
-// Cache-first para economia máxima de dados móveis e jogo 100% offline
+// Cache-first para economia máxima de dados móveis e funcionamento 100% offline
 self.addEventListener("fetch", (event) => {
   if (event.request.method !== "GET") return;
   if (!event.request.url.startsWith(self.location.origin)) return;

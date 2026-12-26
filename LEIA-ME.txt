@@ -1,12 +1,16 @@
-VOO DO GALGUINHO — v55 (PWA para iPhone e Android)
-=================================================
+VOO DO GALGUINHO / SUPER GALGUINHO — v125 (PWA para iPhone e Android)
+====================================================================
+Melhorias da v125:
+- Conversao das 5 imagens PNG/JPEG restantes em WebP otimizado (preservando transparencia do mascote).
+- Reducao extra de peso para carregamento mais rapido no 4G/5G e menor uso de memoria no celular.
+- Otimizacao do icone icon-192.png e atualizacao do Service Worker para v125.
+
+Recursos mantidos da v124/v123:
+- Barra de progresso ate o Check-point, glow de combo/turbo/Super Capa Amarela, resumo da partida, auto-pausa, atalhos M/R, protecao de toque mobile, Chefao Urbino, Corrida no Chao multiplayer, Sala Secreta noturna, 3 vidas, tutorial, modo offline/eco, PeerJS 4P, login e ranking.
+
 Conteudo desta pasta:
-- index.html      -> O jogo completo (com aviso de nova versao)
+- index.html      -> O jogo completo (v125)
 - manifest.json   -> Configura nome, orientacao automatica e icone no celular
-- sw.js           -> Faz o jogo funcionar offline e detectar atualizacoes (v55)
+- sw.js           -> Faz o jogo funcionar offline e detectar atualizacoes (v125)
 - icon-192.png    -> Icone do aplicativo (192x192)
 - icon-512.png    -> Icone do aplicativo (512x512)
-
-COMO PUBLICAR E ATUALIZAR:
-1. Suba os arquivos desta pasta no repositorio voodogalguinho do GitHub Pages.
-2. Quem ja tiver o app instalado vera o banner amarelo para atualizar para a v55.

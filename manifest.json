@@ -1,6 +1,6 @@
 {
-  "name": "Voo do Galguinho",
-  "short_name": "Voo do Galguinho",
+  "name": "Super Galguinho",
+  "short_name": "Super Galguinho",
   "description": "Jogo logístico com o Mascote Cesari, cenários reais, fases, sala secreta, ranking e poderes.",
   "start_url": "./index.html",
   "scope": "./",

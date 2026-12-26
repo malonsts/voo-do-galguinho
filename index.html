@@ -6721,7 +6721,7 @@
           </div>
           <div class="rank-meta-note" id="rankMetaNote">Carregando ranking...</div>
           <div class="v128-cloud-bar warn" id="v128CloudBar">
-            <span id="v128CloudText">🟡 Ranking local (conecte o Firebase para global)</span>
+            <span id="v128CloudText">🟢 Ranking Global Firebase conectado</span>
             <button class="v128-mini-btn" id="v128ToggleSetupBtn" type="button" title="Configurar banco online">⚙️</button>
           </div>
           <div class="v128-setup-box" id="v128SetupBox">
@@ -10871,7 +10871,7 @@
       // cole aqui a URL pública de um banco gratuito (ex.: Firebase Realtime Database):
       // endpoint: "https://SEU-PROJETO-default-rtdb.firebaseio.com/ranking.json"
       window.ONLINE_RANKING_CONFIG = {
-        endpoint: ""
+        endpoint: "https://voo-do-galguinho-default-rtdb.firebaseio.com/ranking.json"
       };
 
       const tutorialOverlay = document.getElementById("tutorialOverlay");
@@ -13709,7 +13709,7 @@
   <script>
     // === v114: Identificação da versão e proteção contra travamentos silenciosos ===
     (function() {
-      window.SUPER_GALGUINHO_VERSION = "v146";
+      window.SUPER_GALGUINHO_VERSION = "v147";
       window.addEventListener("unhandledrejection", function(e) {
         if (e && e.preventDefault) e.preventDefault();
       });
@@ -14063,7 +14063,7 @@
 
       // Cole a URL do seu Firebase Realtime Database aqui para TODOS os jogadores já abrirem conectados:
       // Exemplo: "https://voo-do-galguinho-default-rtdb.firebaseio.com"
-      const DEFAULT_FIREBASE_DB_URL = "";
+      const DEFAULT_FIREBASE_DB_URL = "https://voo-do-galguinho-default-rtdb.firebaseio.com";
 
       window.CESARI_CLOUD_CONFIG = {
         databaseURL: (localStorage.getItem(DB_URL_KEY) || DEFAULT_FIREBASE_DB_URL || "").trim().replace(/\/+$/, "")

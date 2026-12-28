@@ -5645,6 +5645,27 @@
       display: none !important;
     }
 
+  
+    /* === v153: Validação suave do nome no login + selo discreto de versão no menu === */
+    @keyframes v153Shake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-6px); }
+      75% { transform: translateX(6px); }
+    }
+    .v153-input-err {
+      border-color: #ef4444 !important;
+      box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.22) !important;
+      animation: v153Shake 0.26s ease;
+    }
+    .v153-version-tag {
+      margin-top: 8px;
+      text-align: center;
+      font-size: 10.5px;
+      font-weight: 700;
+      color: #94a3b8;
+      letter-spacing: 0.4px;
+    }
+
   </style>
   <meta name="theme-color" content="#0e3a6e">
   <meta name="mobile-web-app-capable" content="yes">
@@ -5656,7 +5677,7 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <style id="v106-career-style">
   /* === v106: Modo Carreira, Missões Sequenciais & Upgrades === */
   #startCareerBtn {
@@ -13728,7 +13749,7 @@
   <script>
     // === v114: Identificação da versão e proteção contra travamentos silenciosos ===
     (function() {
-      window.SUPER_GALGUINHO_VERSION = "v152";
+      window.SUPER_GALGUINHO_VERSION = "v155";
       window.addEventListener("unhandledrejection", function(e) {
         if (e && e.preventDefault) e.preventDefault();
       });
@@ -15795,6 +15816,209 @@
           pill.style.display = "none";
         }
       }, 250);
+    })();
+  </script>
+
+
+  <script>
+    // === v153: Validação rápida de nome, sync de recorde no cabeçalho e selo interno ===
+    (function() {
+      // 1) Selo discreto da versão no final do Menu (ajuda nos testes internos)
+      const menu = document.getElementById("drawerMenu");
+      if (menu && !document.getElementById("v153VersionTag")) {
+        const tag = document.createElement("div");
+        tag.id = "v153VersionTag";
+        tag.className = "v153-version-tag";
+        tag.textContent = "Versão v155 · Teste interno";
+        menu.appendChild(tag);
+      }
+
+      // 2) Garante que o campo de nome tenha feedback visual caso vazio ao tocar em JOGAR!
+      const saveBtn = document.getElementById("saveProfileBtn");
+      const nameInput = document.getElementById("profileNameInput");
+      if (saveBtn && nameInput) {
+        saveBtn.addEventListener("click", (ev) => {
+          const val = (nameInput.value || "").trim();
+          if (!val) {
+            ev.stopImmediatePropagation();
+            ev.preventDefault();
+            nameInput.classList.remove("v153-input-err");
+            void nameInput.offsetWidth;
+            nameInput.classList.add("v153-input-err");
+            nameInput.focus();
+            if (typeof showToast === "function") showToast("Digite seu nome");
+            setTimeout(() => nameInput.classList.remove("v153-input-err"), 1100);
+          }
+        }, true);
+        nameInput.addEventListener("input", () => nameInput.classList.remove("v153-input-err"));
+      }
+
+      // 3) Sincroniza o maior recorde salvo no cabeçalho (#bestValue) sempre que abrir/finalizar
+      function syncHeaderBest() {
+        const bestEl = document.getElementById("bestValue");
+        if (!bestEl) return;
+        const storedBest = parseInt(localStorage.getItem("cesari_voo_best") || "0", 10) || 0;
+        const shownBest = parseInt(bestEl.textContent || "0", 10) || 0;
+        const curScore = (typeof score !== "undefined" && score > 0) ? score : 0;
+        const top = Math.max(storedBest, shownBest, curScore);
+        if (top > storedBest) {
+          try { localStorage.setItem("cesari_voo_best", String(top)); } catch (e) {}
+        }
+        if (top > shownBest) bestEl.textContent = String(top);
+      }
+      syncHeaderBest();
+      setInterval(syncHeaderBest, 1500);
+    })();
+  </script>
+
+
+  <script>
+    // === v154: Carregamento rápido offline, recorde automático e utilitários de teste ===
+    (function() {
+      // 1) Utilitários compactos no final do Menu para facilitar testes internos
+      const menu = document.getElementById("drawerMenu");
+      if (menu && !document.getElementById("v154ToolsRow")) {
+        const row = document.createElement("div");
+        row.id = "v154ToolsRow";
+        row.style.cssText = "display:flex;gap:6px;justify-content:center;margin-top:6px;flex-wrap:wrap;";
+
+        const mkBtn = (label, onClick) => {
+          const b = document.createElement("button");
+          b.type = "button";
+          b.textContent = label;
+          b.style.cssText = "background:#1e293b;color:#e2e8f0;border:1px solid #475569;border-radius:999px;padding:5px 11px;font-size:11px;font-weight:700;cursor:pointer;";
+          b.addEventListener("click", onClick);
+          return b;
+        };
+
+        row.appendChild(mkBtn("Copiar link", async () => {
+          const url = window.location.href.split("#")[0];
+          try {
+            await navigator.clipboard.writeText(url);
+            if (typeof showToast === "function") showToast("Link copiado!");
+          } catch (e) {
+            if (typeof showToast === "function") showToast("Copie pela barra do navegador");
+          }
+        }));
+
+        row.appendChild(mkBtn("Atualizar app", async () => {
+          if (typeof showToast === "function") showToast("Verificando atualização...");
+          try {
+            if ("serviceWorker" in navigator) {
+              const regs = await navigator.serviceWorker.getRegistrations();
+              for (const r of regs) await r.update();
+            }
+            if ("caches" in window) {
+              const keys = await caches.keys();
+              for (const k of keys) await caches.delete(k);
+            }
+          } catch (e) {}
+          window.location.reload();
+        }));
+
+        const verTag = document.getElementById("v153VersionTag");
+        if (verTag) verTag.insertAdjacentElement("beforebegin", row);
+        else menu.appendChild(row);
+      }
+
+      // 2) Garante salvamento automático do melhor recorde pessoal ao encerrar a partida
+      let lastAutoGameOver = 0;
+      setInterval(() => {
+        if (typeof gameState !== "undefined" && gameState === "gameover") {
+          const now = Date.now();
+          if (now - lastAutoGameOver > 2500) {
+            lastAutoGameOver = now;
+            if (typeof score !== "undefined" && score > 0) {
+              const prev = parseInt(localStorage.getItem("cesari_voo_best") || "0", 10) || 0;
+              if (score > prev) {
+                try { localStorage.setItem("cesari_voo_best", String(score)); } catch (e) {}
+                const bestEl = document.getElementById("bestValue");
+                if (bestEl) bestEl.textContent = String(score);
+              }
+            }
+          }
+        }
+      }, 600);
+    })();
+  </script>
+
+
+  <script>
+    // === v155: Padronização de nome/setor, botão Zerar teste (2 toques) e proteção de erros ===
+    (function() {
+      // 1) Padroniza nome e setor antes de salvar (evita duplicatas por espaço/caixa no ranking)
+      const saveBtn = document.getElementById("saveProfileBtn");
+      const nameInput = document.getElementById("profileNameInput");
+      const unitInput = document.getElementById("profileUnitInput");
+      if (saveBtn) {
+        saveBtn.addEventListener("click", () => {
+          if (nameInput && nameInput.value) {
+            nameInput.value = nameInput.value.trim().replace(/\s+/g, " ").toUpperCase();
+          }
+          if (unitInput && unitInput.value) {
+            unitInput.value = unitInput.value.trim().replace(/\s+/g, " ").toUpperCase();
+          }
+        }, true);
+      }
+
+      // 2) Botão "Zerar teste" com confirmação em 2 toques (sem alert/confirm) no final do Menu
+      const menu = document.getElementById("drawerMenu");
+      if (menu && !document.getElementById("v155ResetTestBtn")) {
+        const wrap = document.createElement("div");
+        wrap.style.cssText = "display:flex;justify-content:center;margin-top:6px;";
+        const btn = document.createElement("button");
+        btn.id = "v155ResetTestBtn";
+        btn.type = "button";
+        btn.textContent = "Zerar dados de teste";
+        btn.style.cssText = "background:rgba(15,23,42,0.45);border:1px solid rgba(248,113,113,0.45);color:#fca5a5;font-size:11px;font-weight:700;padding:5px 12px;border-radius:999px;cursor:pointer;";
+        let armed = false;
+        let resetTimer = null;
+        btn.addEventListener("click", () => {
+          if (!armed) {
+            armed = true;
+            btn.textContent = "Confirmar zerar?";
+            btn.style.background = "#dc2626";
+            btn.style.color = "#ffffff";
+            btn.style.borderColor = "#fca5a5";
+            clearTimeout(resetTimer);
+            resetTimer = setTimeout(() => {
+              armed = false;
+              btn.textContent = "Zerar dados de teste";
+              btn.style.background = "rgba(15,23,42,0.45)";
+              btn.style.color = "#fca5a5";
+              btn.style.borderColor = "rgba(248,113,113,0.45)";
+            }, 3500);
+            return;
+          }
+          clearTimeout(resetTimer);
+          try {
+            Object.keys(localStorage).forEach((k) => {
+              if (k.startsWith("cesari_") || k.startsWith("sg_cesari_")) {
+                localStorage.removeItem(k);
+              }
+            });
+          } catch (e) {}
+          location.reload();
+        });
+        wrap.appendChild(btn);
+        const vTag = document.getElementById("v153VersionTag");
+        if (vTag && vTag.parentNode === menu) {
+          menu.insertBefore(wrap, vTag);
+        } else {
+          menu.appendChild(wrap);
+        }
+      }
+
+      // 3) Proteção contra exceções silenciosas durante testes em aparelhos variados
+      window.addEventListener("unhandledrejection", (ev) => {
+        if (ev && ev.reason && /AbortError|NotAllowedError/i.test(String(ev.reason))) {
+          ev.preventDefault();
+        }
+      });
+
+      // Atualiza texto do selo de versão garantido
+      const vTagEl = document.getElementById("v153VersionTag");
+      if (vTagEl) vTagEl.textContent = "Versão v155 · Teste interno";
     })();
   </script>
 

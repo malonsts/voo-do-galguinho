@@ -1067,7 +1067,367 @@ body.is-gameover #v137RankTarget,
 .v153-version-tag{margin-top:8px;text-align:center;font-size:10.5px;font-weight:700;color:#94a3b8;letter-spacing:0.4px;}
 #gameCanvas, button, .chip, .outfit-chip, .avatar-option{touch-action:manipulation;}
 .v156-diag-btn{display:block;margin:6px auto 0;padding:5px 12px;font-size:10.5px;font-weight:800;border-radius:999px;border:1px solid rgba(148, 163, 184, 0.4);background:rgba(15, 23, 42, 0.55);color:#cbd5e1;cursor:pointer;}
-.v156-diag-btn:active{transform:scale(0.96);}</style>
+.v156-diag-btn:active{transform:scale(0.96);}
+    /* === v163: Botão limpo (somente texto) para Sair da conta === */
+    .v163-logout-btn {
+      display: none;
+      width: 100%;
+      margin-top: 8px;
+      padding: 9px 14px;
+      border-radius: 12px;
+      border: 1.5px solid #ef4444;
+      background: #fef2f2;
+      color: #b91c1c;
+      font-size: 0.86rem;
+      font-weight: 800;
+      letter-spacing: 0.3px;
+      cursor: pointer;
+    }
+    .v163-logout-btn.show {
+      display: block;
+    }
+    .v163-logout-btn:active {
+      transform: scale(0.98);
+    }
+    .v163-menu-logout-btn {
+      width: 100%;
+      margin-top: 8px;
+      padding: 9px 12px;
+      border-radius: 10px;
+      border: 1.5px solid rgba(239, 68, 68, 0.7);
+      background: rgba(127, 29, 29, 0.25);
+      color: #fca5a5;
+      font-size: 0.82rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+  
+    /* === v164: Tutorial direto na tela do jogo (pop-up leve + toque animado) === */
+    #v164TapTutorial {
+      position: absolute;
+      inset: 0;
+      z-index: 48;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: rgba(15, 23, 42, 0.24);
+      backdrop-filter: blur(1px);
+      -webkit-backdrop-filter: blur(1px);
+      cursor: pointer;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+      padding: 16px;
+      pointer-events: auto;
+    }
+    #v164TapTutorial.hidden {
+      display: none !important;
+      pointer-events: none !important;
+    }
+    .v164-tut-bubble {
+      background: rgba(255, 255, 255, 0.96);
+      color: #0f172a;
+      border: 3px solid #38bdf8;
+      border-radius: 20px;
+      padding: 14px 18px;
+      max-width: 280px;
+      text-align: center;
+      box-shadow: 0 12px 30px rgba(15, 23, 42, 0.28);
+      animation: v164PopIn 0.22s ease;
+    }
+    .v164-tut-title {
+      font-size: 1.05rem;
+      font-weight: 900;
+      color: #0369a1;
+      margin: 0 0 4px;
+    }
+    .v164-tut-sub {
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: #334155;
+      line-height: 1.3;
+      margin: 0;
+    }
+    .v164-tap-stage {
+      position: relative;
+      width: 78px;
+      height: 78px;
+      margin: 14px auto 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .v164-ripple {
+      position: absolute;
+      width: 44px;
+      height: 44px;
+      border-radius: 999px;
+      border: 3px solid #facc15;
+      animation: v164Ripple 1.2s ease-out infinite;
+    }
+    .v164-ripple.r2 {
+      animation-delay: 0.45s;
+    }
+    .v164-hand {
+      position: relative;
+      z-index: 2;
+      animation: v164TapBounce 1.2s ease-in-out infinite;
+      filter: drop-shadow(0 4px 8px rgba(15, 23, 42, 0.35));
+    }
+    .v164-tut-actions {
+      display: flex;
+      gap: 8px;
+      justify-content: center;
+      margin-top: 10px;
+    }
+    .v164-tut-btn {
+      border: none;
+      border-radius: 999px;
+      padding: 8px 18px;
+      font-size: 0.85rem;
+      font-weight: 900;
+      cursor: pointer;
+    }
+    .v164-tut-btn.primary {
+      background: linear-gradient(135deg, #22c55e, #16a34a);
+      color: #ffffff;
+    }
+    .v164-tut-btn.ghost {
+      background: rgba(15, 23, 42, 0.72);
+      color: #f8fafc;
+    }
+    .v164-tut-dots {
+      display: flex;
+      gap: 6px;
+      justify-content: center;
+      margin-top: 10px;
+    }
+    .v164-tut-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.48);
+    }
+    .v164-tut-dot.active {
+      width: 18px;
+      background: #facc15;
+    }
+    @keyframes v164PopIn {
+      from { transform: scale(0.92); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+    @keyframes v164Ripple {
+      0% { transform: scale(0.55); opacity: 0.95; }
+      100% { transform: scale(1.75); opacity: 0; }
+    }
+    @keyframes v164TapBounce {
+      0%, 100% { transform: translateY(0) scale(1); }
+      45% { transform: translateY(7px) scale(0.9); }
+      60% { transform: translateY(0) scale(1); }
+    }
+
+  
+    /* === v165: Tutorial na tela 100% visível (fixed), 3 passos simples === */
+    #v164TapTutorial {
+      position: fixed !important;
+      inset: 0 !important;
+      z-index: 9999 !important;
+      background: rgba(15, 23, 42, 0.34) !important;
+      backdrop-filter: blur(2px) !important;
+      -webkit-backdrop-filter: blur(2px) !important;
+    }
+    #v164TapTutorial .v164-tut-bubble {
+      width: 88vw !important;
+      max-width: 330px !important;
+      background: #ffffff !important;
+      border: 3px solid #38bdf8 !important;
+      border-radius: 22px !important;
+      padding: 18px 18px 15px !important;
+      box-shadow: 0 18px 42px rgba(15, 23, 42, 0.4) !important;
+      text-align: center !important;
+    }
+    #v164TapTutorial .v164-tut-title {
+      font-size: 1.15rem !important;
+      font-weight: 900 !important;
+      color: #0c4a6e !important;
+      margin-bottom: 6px !important;
+    }
+    #v164TapTutorial .v164-tut-sub {
+      font-size: 0.9rem !important;
+      line-height: 1.38 !important;
+      color: #334155 !important;
+      margin: 0 0 14px !important;
+    }
+    #v164TapTutorial .v164-tut-btn {
+      font-weight: 800 !important;
+      font-size: 0.92rem !important;
+      border-radius: 12px !important;
+      padding: 10px 20px !important;
+    }
+
+  
+    /* === v166: Tutorial direto na tela com setas animadas, dedinho e ícones === */
+    #v164TapTutorial {
+      position: fixed !important;
+      inset: 0 !important;
+      z-index: 9999 !important;
+      display: flex !important;
+      flex-direction: column !important;
+      align-items: center !important;
+      justify-content: center !important;
+      gap: 14px !important;
+      padding: 16px !important;
+      background: rgba(15, 23, 42, 0.56) !important;
+      backdrop-filter: blur(2px) !important;
+    }
+    #v164TapTutorial.hidden {
+      display: none !important;
+    }
+    .v166-visual-stage {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      min-height: 92px;
+      margin: 4px 0 2px;
+    }
+    .v166-arrow-up {
+      font-size: 38px;
+      line-height: 1;
+      color: #fde047;
+      text-shadow: 0 3px 10px rgba(0, 0, 0, 0.45);
+      animation: v166FloatUp 0.9s ease-in-out infinite alternate;
+    }
+    @keyframes v166FloatUp {
+      from { transform: translateY(8px); opacity: 0.75; }
+      to   { transform: translateY(-10px); opacity: 1; }
+    }
+    .v166-finger-wrap {
+      position: relative;
+      width: 78px;
+      height: 78px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .v166-finger {
+      font-size: 46px;
+      line-height: 1;
+      position: relative;
+      z-index: 2;
+      filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.45));
+      animation: v166TapBounce 0.9s ease-in-out infinite;
+    }
+    @keyframes v166TapBounce {
+      0%, 100% { transform: translateY(0) scale(1); }
+      45%      { transform: translateY(8px) scale(0.9); }
+    }
+    .v166-tap-ring {
+      position: absolute;
+      width: 54px;
+      height: 54px;
+      border-radius: 999px;
+      border: 3px solid #38bdf8;
+      animation: v166Ripple 1.1s ease-out infinite;
+    }
+    .v166-tap-ring.r2 { animation-delay: 0.45s; border-color: #fde047; }
+    @keyframes v166Ripple {
+      0%   { transform: scale(0.5); opacity: 0.95; }
+      100% { transform: scale(1.65); opacity: 0; }
+    }
+    .v166-hold-ring {
+      position: absolute;
+      width: 68px;
+      height: 68px;
+      border-radius: 999px;
+      border: 5px solid rgba(250, 204, 21, 0.25);
+      border-top-color: #facc15;
+      border-right-color: #38bdf8;
+      animation: v166Spin 1.2s linear infinite;
+    }
+    @keyframes v166Spin {
+      to { transform: rotate(360deg); }
+    }
+    .v166-icons-row {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      width: 100%;
+      margin: 2px 0;
+    }
+    .v166-icon-chip {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 7px 10px;
+      border-radius: 12px;
+      background: rgba(15, 23, 42, 0.72);
+      border: 1.5px solid rgba(56, 189, 248, 0.45);
+      color: #f8fafc;
+      font-size: 12.5px;
+      font-weight: 800;
+    }
+    .v166-arrow-right {
+      font-size: 28px;
+      color: #fde047;
+      animation: v166SlideRight 0.8s ease-in-out infinite alternate;
+    }
+    @keyframes v166SlideRight {
+      from { transform: translateX(-4px); }
+      to   { transform: translateX(6px); }
+    }
+    .v166-badge-top {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 900;
+      letter-spacing: 0.6px;
+      text-transform: uppercase;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: #facc15;
+      color: #0f172a;
+      margin-bottom: 4px;
+    }
+    #v164TapTutorial .v164-tut-bubble {
+      max-width: 330px !important;
+      width: 90vw !important;
+      padding: 18px 16px 15px !important;
+      border-radius: 22px !important;
+      border: 3px solid #facc15 !important;
+      background: linear-gradient(180deg, #0f172a 0%, #1e293b 100%) !important;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55) !important;
+      text-align: center !important;
+    }
+    #v164TapTutorial .v164-tut-title {
+      font-size: 1.18rem !important;
+      font-weight: 900 !important;
+      color: #fef08a !important;
+      margin: 4px 0 !important;
+    }
+    #v164TapTutorial .v164-tut-sub {
+      font-size: 0.86rem !important;
+      color: #e2e8f0 !important;
+      line-height: 1.35 !important;
+      margin: 4px 0 8px !important;
+    }
+
+  
+    /* === v168: Otimização de velocidade e fluidez (GPU mobile) === */
+    *, *::before, *::after {
+      backdrop-filter: none !important;
+      -webkit-backdrop-filter: none !important;
+    }
+    #gameCanvas {
+      transform: translateZ(0);
+      will-change: transform;
+    }
+    .header, .overlay-card, .v135-online-pill, #bsbGreetingPill {
+      transform: translateZ(0);
+    }
+
+  </style>
   <meta name="theme-color" content="#0e3a6e">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
@@ -1196,6 +1556,7 @@ to{opacity:0.9;}
 }
 #v123RunSummary{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin:6px 0 8px;padding:6px 8px;border-radius:10px;background:rgba(15, 23, 42, 0.62);border:1px solid rgba(148, 163, 184, 0.28);font-size:0.72rem;font-weight:800;color:#e2e8f0;}
 #v123RunSummary span strong{color:#fde047;}</style>
+<style id="v162-scroll-fix">html,body{overflow-x:hidden!important;scroll-behavior:auto!important;}</style>
 </head>
 <body>
   <main class="app">
@@ -1334,6 +1695,26 @@ to{opacity:0.9;}
       </div>
       <div class="toast" id="phaseToast">Fase 2!</div>
       <div class="countdown-overlay hidden" id="countdownOverlay"><div class="countdown-label" id="countdownLabel">Prepare-se!</div><div class="countdown-num" id="countdownNum">3</div></div>
+
+      <!-- v164: Tutorial direto na tela do jogo (pop-up leve + toque animado) -->
+      <div id="v164TapTutorial" class="hidden" role="dialog" aria-label="Tutorial rápido na tela">
+        <div class="v164-tut-bubble" id="v164TutBubble">
+          <span class="v166-badge-top" id="v166StepBadge">Passo 1 de 3</span>
+          <div class="v164-tut-title" id="v164TutTitle">Toque para subir</div>
+          <div class="v166-visual-stage" id="v166VisualStage" aria-hidden="true"></div>
+          <p class="v164-tut-sub" id="v164TutSub">Toque na tela para voar. Solte para descer devagar.</p>
+          <div class="v164-tut-actions">
+            <button type="button" class="v164-tut-btn primary" id="v164TutNextBtn">Próximo</button>
+            <button type="button" class="v164-tut-btn ghost" id="v164TutSkipBtn">Pular</button>
+          </div>
+        </div>
+        <div class="v164-tut-dots" aria-hidden="true">
+          <span class="v164-tut-dot active" id="v164Dot0"></span>
+          <span class="v164-tut-dot" id="v164Dot1"></span>
+          <span class="v164-tut-dot" id="v164Dot2"></span>
+        </div>
+      </div>
+</div>
       <div id="v129FlightHud" aria-label="Energia de voo">
         <span class="v129-fh-icon">⚡</span>
         <div class="v129-fh-track"><div class="v129-fh-fill" id="v129FlightFill"></div></div>
@@ -2713,7 +3094,13 @@ startOverlay.classList.add("hidden");
 startOverlay.style.display = "";
 }
 if (gameOverOverlay) gameOverOverlay.classList.add("hidden");
-try { startCountdown(() => { flap(); }); } catch (e) { isCountingDown = false; try { flap(); } catch (_) {} }
+if (window.v164ShouldShowOnScreenTutorial && window.v164ShouldShowOnScreenTutorial()) {
+  window.v164ShowOnScreenTutorial(() => {
+    try { startCountdown(() => { flap(); }); } catch (e) { isCountingDown = false; try { flap(); } catch (_) {} }
+  });
+} else {
+  try { startCountdown(() => { flap(); }); } catch (e) { isCountingDown = false; try { flap(); } catch (_) {} }
+}
 }
 window.safeStartGame = startGame;
 function continueFromCheckpoint() {
@@ -4694,15 +5081,31 @@ if (!anyVisible && gameOverOverlay) {
 gameOverOverlay.classList.remove("hidden");
 }
 }
-function gameLoop() {
-const raceOpen = _raceOvRef && !_raceOvRef.classList.contains("hidden");
-if (!raceOpen) {
-try { ensureNoOrphanPause(); } catch (e) {}
-try { ensureNoOrphanGameOver(); } catch (e) {}
-try { update(); } catch (e) { console.error("update error:", e); }
-try { draw(); } catch (e) { console.error("draw error:", e); }
-}
-animationId = requestAnimationFrame(gameLoop);
+let _v168LastTime = 0;
+let _v168Accum = 0;
+const _v168Step = 1000 / 60;
+function gameLoop(now) {
+  if (!_v168LastTime) _v168LastTime = now || performance.now();
+  const curNow = now || performance.now();
+  const delta = Math.min(50, Math.max(0, curNow - _v168LastTime));
+  _v168LastTime = curNow;
+  _v168Accum += delta;
+  const raceOpen = _raceOvRef && !_raceOvRef.classList.contains("hidden");
+  if (!raceOpen) {
+    let steps = 0;
+    while (_v168Accum >= _v168Step && steps < 2) {
+      try { update(); } catch (e) { console.error("update error:", e); }
+      _v168Accum -= _v168Step;
+      steps++;
+    }
+    if (_v168Accum > _v168Step * 2) _v168Accum = 0;
+    if (steps > 0) {
+      try { ensureNoOrphanPause(); } catch (e) {}
+      try { ensureNoOrphanGameOver(); } catch (e) {}
+      try { draw(); } catch (e) { console.error("draw error:", e); }
+    }
+  }
+  animationId = requestAnimationFrame(gameLoop);
 }
 menuToggleBtn.addEventListener("click", () => {
 drawerMenu.classList.toggle("hidden");
@@ -7873,7 +8276,7 @@ if (goOverlay) goOverlay.classList.remove("hidden");
 }
 })();</script>
   <script>(function() {
-window.SUPER_GALGUINHO_VERSION = "v161";
+window.SUPER_GALGUINHO_VERSION = "v168";
 window.addEventListener("unhandledrejection", function(e) {
 if (e && e.preventDefault) e.preventDefault();
 });
@@ -8061,7 +8464,7 @@ box.innerHTML =
 `<span>🔥 <strong>x${Math.max(1, bestCombo)}</strong></span>`;
 } catch (e) {}
 }
-setInterval(updateHudPolish, 220);
+setInterval(updateHudPolish, 500);
 document.addEventListener("visibilitychange", () => {
 try {
 if (document.hidden && typeof gameState !== "undefined" && gameState === "playing") {
@@ -8569,10 +8972,10 @@ return r;
 setInterval(() => {
 if (typeof gameState !== "undefined" && gameState === "playing" && (typeof isPaused === "undefined" || !isPaused) && (typeof isCountingDown === "undefined" || !isCountingDown)) {
 const st = getStatsForLv(getFlightLv());
-curEnergy = Math.min(st.max, curEnergy + st.regen * 2);
-}
+curEnergy = Math.min(st.max, curEnergy + st.regen * 6);
 updateHud();
-}, 34);
+}
+}, 100);
 updateUpgradeGoalBox();
 setInterval(() => {
 const go = document.getElementById("gameOverOverlay");
@@ -9483,7 +9886,7 @@ card.appendChild(btn);
 }
 document.addEventListener("DOMContentLoaded", ensureCloseButtons);
 setTimeout(ensureCloseButtons, 300);
-setInterval(ensureCloseButtons, 1500);
+setInterval(ensureCloseButtons, 3000);
 })();</script>
   <script>(function() {
 function getPlayerDisplay() {
@@ -9638,7 +10041,7 @@ try { localStorage.setItem("cesari_voo_best", String(best)); } catch (e) {}
 if (bestEl && best > shown) bestEl.textContent = String(best);
 }
 syncBestScore();
-setInterval(syncBestScore, 1200);
+setInterval(syncBestScore, 2500);
 document.addEventListener("visibilitychange", () => {
 if (!document.hidden) return;
 try {
@@ -9745,5 +10148,371 @@ footer.appendChild(verTag);
 menu.appendChild(footer);
 }
 })();</script>
+<script id="v162-scroll-fix-js">
+(function(){
+  function snapTop(){
+    try{window.scrollTo({top:0,left:0,behavior:"instant"});}catch(e){try{window.scrollTo(0,0);}catch(_){}}
+    try{document.documentElement.scrollTop=0;document.documentElement.scrollLeft=0;}catch(e){}
+    try{document.body.scrollTop=0;document.body.scrollLeft=0;}catch(e){}
+    const app=document.querySelector(".app");
+    if(app){app.scrollTop=0;app.scrollLeft=0;}
+    const st=document.getElementById("stageWrapper");
+    if(st){st.scrollTop=0;st.scrollLeft=0;}
+    if(typeof window.resizeCanvas==="function"){try{window.resizeCanvas();}catch(e){}}
+  }
+  function scheduleSnap(){
+    snapTop();
+    requestAnimationFrame(snapTop);
+    setTimeout(snapTop,90);
+    setTimeout(snapTop,240);
+  }
+  window.resetPageScrollTop=scheduleSnap;
+
+  const dm=document.getElementById("drawerMenu");
+  if(dm){
+    let wasOpen=!dm.classList.contains("hidden");
+    new MutationObserver(()=>{
+      const isOpen=!dm.classList.contains("hidden");
+      if(wasOpen&&!isOpen){dm.scrollTop=0;scheduleSnap();}
+      wasOpen=isOpen;
+    }).observe(dm,{attributes:true,attributeFilter:["class"]});
+  }
+
+  ["closeMenuBtn","closeOnlineRankBtn","closeTutorialBtn","closeMpBtn","saveProfileBtn","v130LoginCloseBtn","startBtn"].forEach((id)=>{
+    const el=document.getElementById(id);
+    if(el) el.addEventListener("click",()=>setTimeout(scheduleSnap,30));
+  });
+
+  const mt=document.getElementById("menuToggleBtn");
+  if(mt){
+    mt.addEventListener("click",()=>setTimeout(()=>{
+      if(dm&&dm.classList.contains("hidden")) scheduleSnap();
+    },40));
+  }
+
+  window.addEventListener("orientationchange",()=>setTimeout(scheduleSnap,150));
+})();
+</script>
+
+  <script>
+    // === v163: Botão de sair do login (Sair da conta, somente texto) ===
+    (function() {
+      const ADD_PHOTO_SVG = '<svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="#475569" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/><path d="M19 2v4M17 4h4" stroke="#64748b" stroke-width="2.2"/></svg>';
+
+      function isLoggedIn() {
+        try {
+          const p = JSON.parse(localStorage.getItem("cesari_voo_profile") || "{}");
+          return !!(p && p.name && String(p.name).trim());
+        } catch (e) {
+          return false;
+        }
+      }
+
+      function syncLogoutVisibility() {
+        const logged = isLoggedIn();
+        const profBtn = document.getElementById("v163LogoutProfileBtn");
+        const menuBtn = document.getElementById("v163LogoutMenuBtn");
+        if (profBtn) profBtn.classList.toggle("show", logged);
+        if (menuBtn) menuBtn.style.display = logged ? "block" : "none";
+      }
+
+      function performLogout() {
+        const ok = window.confirm("Sair do login atual? Seus recordes do ranking serão mantidos.");
+        if (!ok) return;
+
+        // Limpa apenas os dados da conta/sessão atual (preserva ranking e configurações de áudio)
+        const keysToClear = [
+          "cesari_voo_profile",
+          "cesari_voo_pin",
+          "cesari_voo_unit",
+          "cesari_voo_photo",
+          "cesari_voo_player_photo",
+          "cesari_voo_avatar",
+          "cesari_voo_player_id",
+          "sg_cesari_player_photo",
+          "sg_cesari_player_id",
+          "sg_cesari_name_id_map"
+        ];
+        keysToClear.forEach((k) => {
+          try { localStorage.removeItem(k); } catch (e) {}
+        });
+
+        // Reseta perfil em memória quando acessível
+        if (typeof playerProfile !== "undefined" && playerProfile) {
+          playerProfile.name = "";
+          playerProfile.avatar = "";
+        }
+
+        // Limpa inputs da tela de login e restaura ícone de carregar foto
+        const nameEl = document.getElementById("profileNameInput");
+        const unitEl = document.getElementById("profileUnitInput");
+        const pinEl = document.getElementById("profilePinInput");
+        const photoInput = document.getElementById("profilePhotoInput");
+        const idPrev = document.getElementById("v136IdPreview");
+        const preview = document.getElementById("v131AvatarPreview");
+        const headerName = document.getElementById("headerPlayerName");
+        const headerAvatar = document.getElementById("headerAvatar");
+
+        if (nameEl) nameEl.value = "";
+        if (unitEl) unitEl.value = "";
+        if (pinEl) pinEl.value = "";
+        if (photoInput) photoInput.value = "";
+        if (idPrev) { idPrev.textContent = ""; idPrev.style.display = "none"; }
+        if (preview) preview.innerHTML = ADD_PHOTO_SVG;
+        if (headerName) headerName.textContent = "Entrar";
+        if (headerAvatar) headerAvatar.innerHTML = "";
+
+        // Fecha menu/modais e volta à tela de login limpa
+        const drawer = document.getElementById("drawerMenu");
+        if (drawer) drawer.classList.add("hidden");
+        if (typeof isPaused !== "undefined" && typeof gameState !== "undefined" && gameState === "playing") {
+          isPaused = true;
+        }
+        const profileOverlay = document.getElementById("profileOverlay");
+        if (profileOverlay) profileOverlay.classList.remove("hidden");
+
+        syncLogoutVisibility();
+        if (typeof window.resetPageScrollTop === "function") window.resetPageScrollTop();
+        if (typeof showToast === "function") showToast("Você saiu da conta");
+      }
+
+      function mountButtons() {
+        // 1) Botão dentro do modal de Perfil/Login (abaixo de JOGAR! / SALVAR)
+        const ctaWrap = document.querySelector("#profileOverlay .go-actions.v130-cta");
+        if (ctaWrap && !document.getElementById("v163LogoutProfileBtn")) {
+          const btn = document.createElement("button");
+          btn.id = "v163LogoutProfileBtn";
+          btn.type = "button";
+          btn.className = "v163-logout-btn";
+          btn.textContent = "Sair da conta";
+          btn.addEventListener("click", performLogout);
+          ctaWrap.insertAdjacentElement("afterend", btn);
+        }
+
+        // 2) Botão dentro do Menu lateral (antes da tag de versão)
+        const menu = document.getElementById("drawerMenu");
+        if (menu && !document.getElementById("v163LogoutMenuBtn")) {
+          const mBtn = document.createElement("button");
+          mBtn.id = "v163LogoutMenuBtn";
+          mBtn.type = "button";
+          mBtn.className = "v163-menu-logout-btn";
+          mBtn.textContent = "Sair da conta";
+          mBtn.addEventListener("click", performLogout);
+          const vTag = document.getElementById("v153VersionTag");
+          if (vTag) menu.insertBefore(mBtn, vTag);
+          else menu.appendChild(mBtn);
+        }
+
+        syncLogoutVisibility();
+      }
+
+      document.addEventListener("DOMContentLoaded", mountButtons);
+      setTimeout(mountButtons, 150);
+      setInterval(syncLogoutVisibility, 2000);
+
+      // Atualiza rótulo da versão se existir
+      setTimeout(() => {
+        const vTag = document.getElementById("v153VersionTag");
+        if (vTag) vTag.textContent = "Versão v164 · Teste interno";
+      }, 220);
+
+      window.v163PerformLogout = performLogout;
+    })();
+  </script>
+
+
+  <script>
+    // === v164: Tutorial direto na tela do jogo (leve, objetivo e sem bloquear a visão) ===
+    (function() {
+      const SEEN_KEY = "cesari_v166_tut_seen";
+      const overlay = document.getElementById("v164TapTutorial");
+      const titleEl = document.getElementById("v164TutTitle");
+      const subEl = document.getElementById("v164TutSub");
+      const tapStage = document.getElementById("v164TapStage");
+      const nextBtn = document.getElementById("v164TutNextBtn");
+      const skipBtn = document.getElementById("v164TutSkipBtn");
+      const dot0 = document.getElementById("v164Dot0");
+      const dot1 = document.getElementById("v164Dot1");
+      const dot2 = document.getElementById("v164Dot2");
+
+      let step = 0;
+      let onFinish = null;
+      let active = false;
+
+      function renderStep() {
+        const badgeEl = document.getElementById("v166StepBadge");
+        const stageEl = document.getElementById("v166VisualStage");
+        if (badgeEl) badgeEl.textContent = `Passo ${step + 1} de 3`;
+        if (dot0) dot0.classList.toggle("active", step === 0);
+        if (dot1) dot1.classList.toggle("active", step === 1);
+        if (dot2) dot2.classList.toggle("active", step === 2);
+        if (step === 0) {
+          if (titleEl) titleEl.textContent = "Toque para subir";
+          if (subEl) subEl.textContent = "Toque na tela para voar. Solte para descer devagar.";
+          if (stageEl) {
+            stageEl.innerHTML =
+              '<div class="v166-arrow-up">⬆️</div>' +
+              '<div class="v166-finger-wrap"><span class="v166-tap-ring"></span><span class="v166-tap-ring r2"></span><span class="v166-finger">👆</span></div>' +
+              '<div class="v166-arrow-up" style="animation-delay:.3s">⬆️</div>';
+          }
+          if (nextBtn) nextBtn.textContent = "Próximo";
+        } else if (step === 1) {
+          if (titleEl) titleEl.textContent = "Segure para pausar";
+          if (subEl) subEl.textContent = "Segure o dedo na tela (ou aperte P) quando quiser pausar.";
+          if (stageEl) {
+            stageEl.innerHTML =
+              '<div class="v166-finger-wrap"><span class="v166-hold-ring"></span><span class="v166-finger" style="animation:none;">👇</span></div>' +
+              '<span class="v166-arrow-right">➡️</span>' +
+              '<span style="font-size:40px;filter:drop-shadow(0 3px 8px rgba(0,0,0,0.45));">⏸️</span>';
+          }
+          if (nextBtn) nextBtn.textContent = "Próximo";
+        } else {
+          if (titleEl) titleEl.textContent = "Desvie e vença!";
+          if (subEl) subEl.textContent = "Passe pelos vãos e dispute o topo do ranking.";
+          if (stageEl) {
+            stageEl.innerHTML =
+              '<div class="v166-icons-row">' +
+                '<div class="v166-icon-chip"><span>❤️</span><span>3 vidas</span></div>' +
+                '<div class="v166-icon-chip"><span>🪙</span><span>Moedas</span></div>' +
+                '<div class="v166-icon-chip"><span>⚡</span><span>Energia</span></div>' +
+                '<div class="v166-icon-chip"><span>🚪</span><span>Duto secreto</span></div>' +
+              '</div>';
+          }
+          if (nextBtn) nextBtn.textContent = "Começar!";
+        }
+      }
+
+      function finishTutorial() {
+        if (!active) return;
+        active = false;
+        try { localStorage.setItem(SEEN_KEY, "1"); } catch (e) {}
+        try { localStorage.setItem("cesari_tutorial_seen", "1"); } catch (e) {}
+        if (overlay) overlay.classList.add("hidden");
+        const cb = onFinish;
+        onFinish = null;
+        if (typeof isCountingDown !== "undefined") isCountingDown = false;
+        if (typeof cb === "function") cb();
+      }
+
+      function advance() {
+        if (!active) return;
+        if (step < 2) {
+          step += 1;
+          renderStep();
+        } else {
+          finishTutorial();
+        }
+      }
+
+      window.v164ShouldShowOnScreenTutorial = function() {
+        return !localStorage.getItem(SEEN_KEY);
+      };
+
+      window.v164ShowOnScreenTutorial = function(doneCb) {
+        if (!overlay) {
+          if (typeof doneCb === "function") doneCb();
+          return;
+        }
+        step = 0;
+        onFinish = doneCb || null;
+        active = true;
+        if (typeof isCountingDown !== "undefined") isCountingDown = true;
+        if (typeof bird !== "undefined") bird.velocity = 0;
+        renderStep();
+        overlay.classList.remove("hidden");
+      };
+
+      if (overlay) {
+        overlay.addEventListener("pointerdown", (e) => {
+          if (e.target === skipBtn || e.target === nextBtn) return;
+          e.stopPropagation();
+          e.preventDefault();
+          advance();
+        });
+      }
+      if (nextBtn) {
+        nextBtn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          advance();
+        });
+      }
+      if (skipBtn) {
+        skipBtn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          finishTutorial();
+        });
+      }
+      window.addEventListener("keydown", (e) => {
+        if (!active) return;
+        if (e.code === "Space" || e.code === "ArrowUp" || e.code === "Enter") {
+          e.preventDefault();
+          e.stopPropagation();
+          advance();
+        } else if (e.code === "Escape") {
+          finishTutorial();
+        }
+      }, true);
+
+      // Reabre este tutorial direto na tela quando clicar em Ajuda (com o jogo ao fundo)
+      ["tutorialBtn", "startTutorialBtn"].forEach((id) => {
+        const btn = document.getElementById(id);
+        if (!btn) return;
+        btn.addEventListener("click", (e) => {
+          e.stopImmediatePropagation();
+          e.preventDefault();
+          const menu = document.getElementById("drawerMenu");
+          if (menu) menu.classList.add("hidden");
+          const oldTut = document.getElementById("tutorialOverlay");
+          if (oldTut) oldTut.classList.add("hidden");
+          const startOv = document.getElementById("startOverlay");
+          const wasStart = startOv && !startOv.classList.contains("hidden");
+          if (wasStart) {
+            try { resetGame(); } catch (_) {}
+            startOv.classList.add("hidden");
+            if (typeof gameState !== "undefined") gameState = "playing";
+            window.v164ShowOnScreenTutorial(() => {
+              try { startCountdown(() => { flap(); }); } catch (_) {}
+            });
+          } else {
+            window.v164ShowOnScreenTutorial(null);
+          }
+        }, true);
+      });
+    })();
+  </script>
+
+
+  <script>
+    // === v165: Segurar o dedo na tela (~550ms) para pausar o jogo ===
+    (function() {
+      const cv = document.getElementById("gameCanvas");
+      if (!cv) return;
+      let holdTimer = null;
+      let moved = false;
+      function clearHold() {
+        if (holdTimer) { clearTimeout(holdTimer); holdTimer = null; }
+      }
+      cv.addEventListener("pointerdown", () => {
+        moved = false;
+        clearHold();
+        holdTimer = setTimeout(() => {
+          holdTimer = null;
+          if (moved) return;
+          if (typeof gameState === "undefined" || gameState !== "playing") return;
+          if (typeof isCountingDown !== "undefined" && isCountingDown) return;
+          const pauseBtn = document.getElementById("pauseBtn");
+          if (pauseBtn) {
+            pauseBtn.click();
+            if (typeof showToast === "function") showToast("Pausado");
+          }
+        }, 550);
+      });
+      cv.addEventListener("pointermove", () => { moved = true; });
+      cv.addEventListener("pointerup", clearHold);
+      cv.addEventListener("pointercancel", clearHold);
+      cv.addEventListener("pointerleave", clearHold);
+    })();
+  </script>
+
 </body>
 </html>

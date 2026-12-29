@@ -1427,6 +1427,20 @@ body.is-gameover #v137RankTarget,
       transform: translateZ(0);
     }
 
+  
+    /* === v171: Banner "VOCÊ" legível com alto contraste === */
+    #v128MyPos {
+      color: #713f12 !important;
+      background: #fef9c3 !important;
+      border: 1.5px solid #facc15 !important;
+      font-weight: 900 !important;
+      font-size: 0.78rem !important;
+      padding: 6px 10px !important;
+      border-radius: 10px !important;
+      line-height: 1.3 !important;
+      text-shadow: none !important;
+    }
+
   </style>
   <meta name="theme-color" content="#0e3a6e">
   <meta name="mobile-web-app-capable" content="yes">
@@ -2671,12 +2685,48 @@ const dutos = typeof entry.pipes === "number" ? `${entry.pipes} dutos` : `${entr
 return `<div class="${cls}"><span>${medal}${escapeHtml(entry.name)} (F${entry.phase})</span><span>${dutos} · ${entry.score}p</span></div>`;
 }).join("");
 }
+
+function _v171PlayerKey(entry) {
+  const raw = String((entry && (entry.name || entry.tag)) || "");
+  // Remove emojis, símbolos, espaços extras e acentos para identificar o mesmo jogador com precisão
+  const stripped = raw
+    .replace(/[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{FE0F}]/gu, "")
+    .replace(/\s*\([^)]*\)\s*$/g, "")
+    .trim()
+    .replace(/\s+/g, " ")
+    .toLowerCase();
+  if (stripped) return stripped;
+  return String((entry && entry.tag) || "jogador").trim().toLowerCase();
+}
+function _v171DedupeRanking(list) {
+  const map = new Map();
+  for (const item of (Array.isArray(list) ? list : [])) {
+    if (!item || Number(item.score || 0) <= 0) continue;
+    const key = _v171PlayerKey(item);
+    const sc = Number(item.score || 0);
+    const ph = Number(item.phase || 1);
+    const pp = Number(item.pipes || 0);
+    const prev = map.get(key);
+    if (
+      !prev ||
+      sc > Number(prev.score || 0) ||
+      (sc === Number(prev.score || 0) && ph > Number(prev.phase || 1)) ||
+      (sc === Number(prev.score || 0) && ph === Number(prev.phase || 1) && pp > Number(prev.pipes || 0))
+    ) {
+      map.set(key, { ...item, score: sc, phase: ph, pipes: pp });
+    }
+  }
+  return Array.from(map.values()).sort(
+    (a, b) => Number(b.score || 0) - Number(a.score || 0) || Number(b.phase || 1) - Number(a.phase || 1) || Number(b.pipes || 0) - Number(a.pipes || 0)
+  );
+}
+window._v171PlayerKey = _v171PlayerKey;
+window._v171DedupeRanking = _v171DedupeRanking;
 function saveCurrentScoreToRanking() {
 if (scoreSavedThisRun || score <= 0) return;
 const name = (playerNameInput.value || "Jogador").trim().slice(0, 16) || "Jogador";
 ranking.push({ name: `${playerProfile.avatar} ${name}`, score, phase, pipes: pipesCleared });
-ranking.sort((a, b) => Number(b.score || 0) - Number(a.score || 0) || Number(b.phase || 1) - Number(a.phase || 1) || Number(b.pipes || 0) - Number(a.pipes || 0));
-ranking = ranking.slice(0, 5);
+ranking = _v171DedupeRanking(ranking).slice(0, 20);
 scoreSavedThisRun = true;
 saveScoreRow.style.display = "none";
 try { localStorage.setItem("cesari_voo_ranking", JSON.stringify(ranking)); } catch (e) {}
@@ -5851,10 +5901,7 @@ function getOnlineCache() {
 try { return JSON.parse(localStorage.getItem("cesari_voo_online_cache") || "[]"); } catch (e) { return []; }
 }
 function saveOnlineCache(list) {
-const clean = list
-.filter((x) => x && typeof x.score === "number" && x.score > 0)
-.sort((a, b) => Number(b.score || 0) - Number(a.score || 0) || Number(b.phase || 1) - Number(a.phase || 1) || Number(b.pipes || 0) - Number(a.pipes || 0))
-.slice(0, 20);
+const clean = _v171DedupeRanking(list).slice(0, 50);
 try { localStorage.setItem("cesari_voo_online_cache", JSON.stringify(clean)); } catch (e) {}
 return clean;
 }
@@ -8282,7 +8329,7 @@ if (goOverlay) goOverlay.classList.remove("hidden");
 }
 })();</script>
   <script>(function() {
-window.SUPER_GALGUINHO_VERSION = "v170";
+window.SUPER_GALGUINHO_VERSION = "v172";
 window.addEventListener("unhandledrejection", function(e) {
 if (e && e.preventDefault) e.preventDefault();
 });
@@ -8701,7 +8748,7 @@ else if (Number(l.score || 0) > Number(ex.score || 0)) ex.score = Number(l.score
 }
 } catch (e) {}
 }
-source.sort((a, b) => Number(b.score || 0) - Number(a.score || 0) || Number(b.phase || 1) - Number(a.phase || 1));
+source = (window._v171DedupeRanking ? window._v171DedupeRanking(source) : source);
 const mySec = getMySector().toLowerCase();
 if (onlyMySector && mySec) {
 source = source.filter((e) => String(e.sector || "").toLowerCase() === mySec);
@@ -8716,7 +8763,8 @@ String(e.sector || "").toLowerCase().includes(q)
 }
 const myTag = getMyTag();
 if (myPosEl) {
-const myIdx = source.findIndex((e) => safeKey(e.tag || e.name) === myTag);
+const _myCanonKey = window._v171PlayerKey ? window._v171PlayerKey({ name: (document.getElementById("profileNameInput") && document.getElementById("profileNameInput").value) || myTag, tag: myTag }) : myTag;
+const myIdx = source.findIndex((e) => (window._v171PlayerKey ? window._v171PlayerKey(e) === _myCanonKey : safeKey(e.tag || e.name) === myTag));
 if (myIdx >= 0 && !q) {
 const me = source[myIdx];
 if (myIdx === 0) {
@@ -8737,7 +8785,7 @@ return;
 }
 listEl.innerHTML = source.slice(0, 20).map((e, i) => {
 const medal = i === 0 ? "🥇 " : i === 1 ? "🥈 " : i === 2 ? "🥉 " : `${i + 1}º `;
-const isMe = safeKey(e.tag || e.name) === myTag;
+const isMe = (window._v171PlayerKey ? window._v171PlayerKey(e) === _myCanonKey : safeKey(e.tag || e.name) === myTag);
 const sec = e.sector ? ` · ${esc(e.sector)}` : "";
 const cls = `ranking-item${i === 0 ? " top1" : ""}`;
 const style = isMe ? ' style="outline:1.5px solid #38bdf8;background:rgba(14,165,233,0.16);"' : "";
@@ -10543,6 +10591,437 @@ menu.appendChild(footer);
       cv.addEventListener("pointerleave", clearHold);
     })();
   </script>
+
+
+  <script>
+    // === v171: Limpeza automática de pontuações duplicadas/antigas no cache ===
+    (function() {
+      try {
+        if (typeof window._v171DedupeRanking === "function") {
+          const loc = JSON.parse(localStorage.getItem("cesari_voo_ranking") || "[]");
+          if (Array.isArray(loc) && loc.length) {
+            localStorage.setItem("cesari_voo_ranking", JSON.stringify(window._v171DedupeRanking(loc).slice(0, 20)));
+          }
+          const onl = JSON.parse(localStorage.getItem("cesari_voo_online_cache") || "[]");
+          if (Array.isArray(onl) && onl.length) {
+            localStorage.setItem("cesari_voo_online_cache", JSON.stringify(window._v171DedupeRanking(onl).slice(0, 50)));
+          }
+        }
+      } catch (e) {}
+    })();
+  </script>
+
+
+  <style id="v172-mobile-buttons-fix">
+/* === v172: Ajuste responsivo de todos os botões e rodapé em celulares menores === */
+html, body {
+  max-width: 100vw !important;
+  overflow-x: hidden !important;
+}
+
+/* Mantém rodapé/banner respeitando a barra de gestos (safe-area) */
+.update-banner {
+  bottom: max(12px, calc(10px + env(safe-area-inset-bottom, 0px))) !important;
+  max-width: calc(100vw - 16px) !important;
+}
+.boss-mario-pad {
+  bottom: max(8px, calc(6px + env(safe-area-inset-bottom, 0px))) !important;
+  padding: 0 8px !important;
+}
+
+/* Overlays sempre contidos e roláveis quando o conteúdo excede a tela */
+.overlay {
+  padding: 8px !important;
+  box-sizing: border-box !important;
+}
+.overlay-card,
+#careerOverlay .v106-card {
+  max-height: calc(100% - 6px) !important;
+  overflow-y: auto !important;
+  -webkit-overflow-scrolling: touch !important;
+  box-sizing: border-box !important;
+}
+
+/* Telas de celular (retrato / <= 520px): tudo cabe em 100dvh sem cortar rodapé ou botões */
+@media (max-width: 520px) {
+  body {
+    padding: 4px 6px calc(6px + env(safe-area-inset-bottom, 0px)) !important;
+    min-height: 100dvh !important;
+    height: 100dvh !important;
+    justify-content: flex-start !important;
+    overflow: hidden !important;
+  }
+  .app {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 5px !important;
+    width: 100% !important;
+    height: 100% !important;
+    min-height: 0 !important;
+  }
+  .header {
+    flex: 0 0 auto !important;
+    padding: 5px 7px !important;
+    gap: 4px !important;
+    border-radius: 14px !important;
+  }
+  .stage-wrapper {
+    flex: 1 1 auto !important;
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: 100% !important;
+    border-radius: 18px !important;
+    border-width: 3px !important;
+  }
+  .hint {
+    flex: 0 0 auto !important;
+    font-size: 0.72rem !important;
+    line-height: 1.2 !important;
+    padding: 2px 4px 0 !important;
+    margin: 0 !important;
+    white-space: normal !important;
+  }
+  .hint kbd {
+    font-size: 0.68rem !important;
+    padding: 1px 4px !important;
+  }
+
+  /* Drawer de opções */
+  .drawer-menu {
+    max-height: calc(100dvh - 86px - env(safe-area-inset-bottom, 0px)) !important;
+    overflow-y: auto !important;
+    -webkit-overflow-scrolling: touch !important;
+  }
+
+  /* Cards de overlay mais compactos */
+  .overlay-card {
+    padding: 12px 12px 10px !important;
+    gap: 6px !important;
+    border-radius: 18px !important;
+    border-width: 3px !important;
+  }
+  .overlay-card h2 {
+    font-size: 1.15rem !important;
+  }
+  .overlay-card p {
+    font-size: 0.78rem !important;
+    line-height: 1.3 !important;
+  }
+
+  /* Botões gerais de ação dentro de overlays */
+  .go-actions {
+    gap: 6px !important;
+    flex-wrap: wrap !important;
+    width: 100% !important;
+  }
+  .go-actions .btn,
+  .go-actions .cp-btn,
+  .go-actions .mp-btn,
+  .go-actions .btn-small,
+  .go-actions .btn-secondary {
+    min-height: 36px !important;
+    padding: 7px 10px !important;
+    font-size: 0.82rem !important;
+    max-width: 100% !important;
+  }
+
+  /* Tela inicial (#startOverlay): mantém botões JOGAR AGORA e COMO JOGAR? sempre visíveis */
+  #startOverlay .v89-start-btns {
+    gap: 6px !important;
+  }
+  #startOverlay #startBtn {
+    min-height: 42px !important;
+    padding: 9px 14px !important;
+    font-size: 0.96rem !important;
+  }
+  #startOverlay #startTutorialBtn {
+    min-height: 34px !important;
+    padding: 6px 12px !important;
+    font-size: 0.8rem !important;
+  }
+
+  /* Fim de Jogo (#gameOverOverlay): rodapé Compartilhar / Menu / Sair sempre visível */
+  #gameOverOverlay .overlay-card {
+    padding: 10px 10px 9px !important;
+    gap: 5px !important;
+  }
+  #gameOverOverlay .final-row {
+    gap: 8px !important;
+    width: 100% !important;
+  }
+  #gameOverOverlay .final-box {
+    flex: 1 1 0 !important;
+    min-width: 0 !important;
+    padding: 4px 8px !important;
+  }
+  #gameOverOverlay .final-num {
+    font-size: 1.3rem !important;
+  }
+  #gameOverOverlay #goRankingList {
+    max-height: 92px !important;
+    overflow-y: auto !important;
+  }
+  #gameOverOverlay #v129UpgradeGoalBox {
+    padding: 6px 8px !important;
+  }
+  #gameOverOverlay #v112GoRewardsBtn {
+    min-height: 36px !important;
+    padding: 7px 10px !important;
+    font-size: 0.8rem !important;
+    width: 100% !important;
+  }
+  #gameOverOverlay .overlay-card > div:last-child {
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    gap: 5px !important;
+    width: 100% !important;
+    margin-top: 2px !important;
+  }
+  #gameOverOverlay #shareRecordBtn,
+  #gameOverOverlay #goHomeBtn,
+  #gameOverOverlay #goExitBtn {
+    flex: 1 1 0 !important;
+    min-width: 0 !important;
+    min-height: 36px !important;
+    padding: 6px 4px !important;
+    font-size: 0.74rem !important;
+    white-space: nowrap !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+    border-radius: 11px !important;
+  }
+
+  /* Carreira / Recompensas (#careerOverlay): rodapé fixo visível */
+  #careerOverlay .v106-card {
+    display: flex !important;
+    flex-direction: column !important;
+    max-height: calc(100% - 4px) !important;
+    padding: 10px 10px 8px !important;
+    gap: 6px !important;
+  }
+  #careerOverlay .v106-body {
+    flex: 1 1 auto !important;
+    min-height: 0 !important;
+    overflow-y: auto !important;
+  }
+  #careerOverlay .v106-foot {
+    flex: 0 0 auto !important;
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    gap: 6px !important;
+    padding: 7px 4px 2px !important;
+    margin: 0 !important;
+    background: transparent !important;
+  }
+  #careerOverlay .v106-foot button {
+    flex: 1 1 0 !important;
+    min-width: 0 !important;
+    min-height: 38px !important;
+    padding: 7px 8px !important;
+    font-size: 0.82rem !important;
+    white-space: nowrap !important;
+  }
+
+  /* Ranking Online (#onlineRankOverlay): lista rola sem esconder Sincronizar / Fechar */
+  #onlineRankOverlay .overlay-card {
+    display: flex !important;
+    flex-direction: column !important;
+    max-height: calc(100% - 4px) !important;
+  }
+  #onlineRankOverlay .v128-filter-row {
+    flex-wrap: nowrap !important;
+    gap: 5px !important;
+  }
+  #onlineRankOverlay #v128RankSearch {
+    min-width: 0 !important;
+    flex: 1 1 auto !important;
+    font-size: 0.8rem !important;
+  }
+  #onlineRankOverlay #v128SectorFilterBtn {
+    flex: 0 0 auto !important;
+    white-space: nowrap !important;
+    font-size: 0.74rem !important;
+    padding: 6px 8px !important;
+  }
+  #onlineRankOverlay #v14RankingList {
+    flex: 1 1 auto !important;
+    min-height: 90px !important;
+    max-height: 38dvh !important;
+    overflow-y: auto !important;
+  }
+  #onlineRankOverlay .go-actions {
+    flex: 0 0 auto !important;
+    flex-wrap: nowrap !important;
+    margin-top: 6px !important;
+  }
+  #onlineRankOverlay .go-actions button {
+    flex: 1 1 0 !important;
+    min-width: 0 !important;
+    min-height: 36px !important;
+    padding: 7px 8px !important;
+    font-size: 0.8rem !important;
+    white-space: nowrap !important;
+  }
+
+  /* Campeonato (#mpOverlay) */
+  #mpOverlay .go-actions {
+    flex-wrap: wrap !important;
+    gap: 6px !important;
+  }
+  #mpOverlay #sendWhatsAppBtn,
+  #mpOverlay #copyInviteBtn,
+  #mpOverlay #mpStartMatchBtn,
+  #mpOverlay #closeMpBtn {
+    flex: 1 1 120px !important;
+    min-width: 0 !important;
+    min-height: 36px !important;
+    font-size: 0.8rem !important;
+  }
+
+  /* Login / Perfil (#profileOverlay) */
+  #profileOverlay .overlay-card,
+  #profileOverlay .v130-login-card {
+    width: min(92vw, 344px) !important;
+    padding: 14px 14px 12px !important;
+    gap: 7px !important;
+  }
+  #profileOverlay .v132-row-2 {
+    gap: 6px !important;
+  }
+  #profileOverlay .v132-social-row {
+    gap: 6px !important;
+  }
+  #profileOverlay .v132-social-btn {
+    min-height: 36px !important;
+    font-size: 0.82rem !important;
+    padding: 6px 8px !important;
+  }
+
+  /* Pause / Exit / Bye */
+  #pauseOverlay .overlay-card button,
+  #exitConfirmOverlay .overlay-card button,
+  #byeOverlay .overlay-card button {
+    min-height: 38px !important;
+    font-size: 0.84rem !important;
+  }
+
+  /* Botões do mini tutorial de toque */
+  #v164TapTutorial {
+    max-width: calc(100% - 16px) !important;
+  }
+  #v164TapTutorial button {
+    min-height: 32px !important;
+    font-size: 0.76rem !important;
+    padding: 5px 10px !important;
+  }
+}
+
+/* Celulares estreitos (<= 390px): garante os 5 ícones + placares sem cortar na direita */
+@media (max-width: 390px) {
+  .header {
+    padding: 5px 6px !important;
+    gap: 4px !important;
+  }
+  .header .stats {
+    gap: 3px !important;
+  }
+  .header .stat-pill {
+    flex: 1 1 0 !important;
+    min-width: 44px !important;
+    padding: 3px 4px !important;
+    border-radius: 11px !important;
+  }
+  .header .stat-pill .stat-label {
+    font-size: 0.48rem !important;
+    letter-spacing: 0.1px !important;
+  }
+  .header .stat-pill .stat-value {
+    font-size: 0.84rem !important;
+  }
+  .header .stats > .icon-btn,
+  .header .stats > button.icon-btn {
+    flex: 0 0 30px !important;
+    width: 30px !important;
+    height: 30px !important;
+    min-width: 30px !important;
+    min-height: 30px !important;
+    font-size: 0.84rem !important;
+  }
+  .header #startCareerBtn {
+    flex: 0 0 30px !important;
+    width: 30px !important;
+    min-width: 30px !important;
+    height: 30px !important;
+    min-height: 30px !important;
+  }
+  .boss-pad-btn {
+    width: 46px !important;
+    height: 46px !important;
+    font-size: 1.05rem !important;
+  }
+}
+
+/* Celulares muito estreitos (<= 345px, ex.: 320px) */
+@media (max-width: 345px) {
+  .header .stat-pill {
+    min-width: 38px !important;
+    padding: 2px 3px !important;
+  }
+  .header .stat-pill .stat-value {
+    font-size: 0.78rem !important;
+  }
+  .header .stats > .icon-btn,
+  .header .stats > button.icon-btn,
+  .header #startCareerBtn {
+    flex: 0 0 27px !important;
+    width: 27px !important;
+    height: 27px !important;
+    min-width: 27px !important;
+    min-height: 27px !important;
+    font-size: 0.78rem !important;
+  }
+  #gameOverOverlay #shareRecordBtn,
+  #gameOverOverlay #goHomeBtn,
+  #gameOverOverlay #goExitBtn {
+    font-size: 0.7rem !important;
+    padding: 5px 3px !important;
+  }
+}
+
+/* Celulares de altura reduzida (<= 660px) */
+@media (max-height: 660px) and (max-width: 520px) {
+  #startOverlay .intro-stage {
+    height: 130px !important;
+  }
+  #startOverlay .hero-logo-img {
+    width: min(74%, 230px) !important;
+    margin: -8px auto 2px !important;
+  }
+  #bsbGreetingPill {
+    margin: 2px auto 3px !important;
+    padding: 3px 8px !important;
+    font-size: 0.72rem !important;
+  }
+  #profileOverlay .v131-avatar-big {
+    width: 68px !important;
+    height: 68px !important;
+  }
+  #profileOverlay .v132-input,
+  #profileOverlay #profileNameInput,
+  #profileOverlay #profileUnitInput {
+    height: 36px !important;
+    min-height: 36px !important;
+    font-size: 0.86rem !important;
+  }
+  #profileOverlay #saveProfileBtn {
+    height: 38px !important;
+    font-size: 0.92rem !important;
+  }
+  .hint {
+    display: none !important;
+  }
+}
+  </style>
 
 </body>
 </html>

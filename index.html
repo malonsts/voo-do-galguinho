@@ -8276,7 +8276,7 @@ if (goOverlay) goOverlay.classList.remove("hidden");
 }
 })();</script>
   <script>(function() {
-window.SUPER_GALGUINHO_VERSION = "v168";
+window.SUPER_GALGUINHO_VERSION = "v169";
 window.addEventListener("unhandledrejection", function(e) {
 if (e && e.preventDefault) e.preventDefault();
 });
@@ -10382,11 +10382,32 @@ menu.appendChild(footer);
         }
       }
 
+      function getCurrentLoginTutKey() {
+        try {
+          const p = JSON.parse(localStorage.getItem("cesari_voo_profile") || "{}");
+          const raw = String((p && p.name) || "").trim().toUpperCase();
+          if (!raw) return null;
+          const uid = String((p && p.uid) || "").trim();
+          const idPart = uid ? `_${uid}` : "";
+          return `cesari_tut_login_${raw.replace(/[^A-Z0-9]+/g, "_")}${idPart}`;
+        } catch (e) {
+          return null;
+        }
+      }
+
+      function markTutorialSeenForCurrentLogin() {
+        const k = getCurrentLoginTutKey();
+        if (k) {
+          try { localStorage.setItem(k, "1"); } catch (e) {}
+        }
+        try { localStorage.setItem(SEEN_KEY, "1"); } catch (e) {}
+        try { localStorage.setItem("cesari_tutorial_seen", "1"); } catch (e) {}
+      }
+
       function finishTutorial() {
         if (!active) return;
         active = false;
-        try { localStorage.setItem(SEEN_KEY, "1"); } catch (e) {}
-        try { localStorage.setItem("cesari_tutorial_seen", "1"); } catch (e) {}
+        markTutorialSeenForCurrentLogin();
         if (overlay) overlay.classList.add("hidden");
         const cb = onFinish;
         onFinish = null;
@@ -10405,7 +10426,10 @@ menu.appendChild(footer);
       }
 
       window.v164ShouldShowOnScreenTutorial = function() {
-        return !localStorage.getItem(SEEN_KEY);
+        const k = getCurrentLoginTutKey();
+        // Só mostra automaticamente se houver um login ativo e ainda não tiver visto o tutorial nesse login
+        if (!k) return false;
+        return localStorage.getItem(k) !== "1";
       };
 
       window.v164ShowOnScreenTutorial = function(doneCb) {
